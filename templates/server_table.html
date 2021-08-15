@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% block head %}
+{% endblock %}
+
+{% block MainContainer %}
+  <div class="container">
+    <div class="row d-flex justify-content-center mt-30">
+      <div class="col-md-3">
+      <h3>Achitectures</h3>
+      </div>
+      <div class="col-md-6">
+        <select id="choices-multiple-remove-button-arch" placeholder="Select upto 5 tags" multiple>
+          <optgroup label="ResNet">
+            <option value="ResNet-18">ResNet-18</option>
+            <option value="ResNet-34">ResNet-34</option>
+            <option value="ResNet-50">ResNet-50</option>
+            <option value="ResNet-101">ResNet-101</option>
+            <option value="ResNet-152`">ResNet-152</option>
+          </optgroup>
+          <optgroup label="MobileNet-V2">
+            <option value="MobileNet-V2-x0.5">MobileNet-V2-x0.5</option>
+            <option value="MobileNet-V2-x0.75">MobileNet-V2-x0.75</option>
+            <option value="MobileNet-V2-x1.0">MobileNet-V2-x1.0</option>
+            <option value="MobileNet-V2-x1.4">MobileNet-V2-x1.4</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+    <div class="row d-flex justify-content-center mt-30">
+      <div class="col-md-3">
+      <h3>Training Techniques</h3>
+      </div>
+      <div class="col-md-6">
+        <select id="choices-multiple-remove-button-weight" placeholder="Select upto 5 tags" multiple>
+          <optgroup label="Training Data">
+            <option value="Data-Aug">Data Augmentation</option>
+          </optgroup>
+          <optgroup label="Weight Adjustment">
+            <option value="Weight Averaging">Weight Averaging</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+    <div class="row d-flex justify-content-center mt-30">
+      <div class="col-md-3">
+      <h3>Noises</h3>
+      </div>
+      <div class="col-md-6">
+        <select id="choices-multiple-remove-button-noise" placeholder="Select upto 5 tags" multiple>
+          <optgroup label="Adversarial Noise">
+            <option value="FGSM">FGSM</option>
+          </optgroup>
+          <optgroup label="Natural Noise">
+            <option value="ImageNet-C">ImageNet-C</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+    <div class="row d-flex justify-content-center mt-30">
+      <div class="col-md-3">
+      <h3>Tests</h3>
+      </div>
+      <div class="col-md-6">
+        <select id="choices-multiple-remove-button-test" placeholder="Select upto 5 tags" multiple>
+          <optgroup label="Name">
+            <option value="Alec King">Alec King</option>
+            <option value="Greg Archer">Greg Archer</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+  </div>
+  <br />
+  <div class="container">
+  <table id="data" class="table table-striped">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Address</th>
+        <th>Phone Number</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script>
+    $(document).ready(function () {
+      $('#data').DataTable({
+        ajax: '/api/data',
+        columns: [
+          {data: 'name'},
+          {data: 'age'},
+          {data: 'address', orderable: false},
+          {data: 'phone', orderable: false},
+          {data: 'email'}
+        ],
+      });
+    });
+  </script>
+{% endblock %}
+
+{% block scripts1 %}
+  <script>
+    $(document).ready(function(){
+      var multipleCancelButton = new Choices('#choices-multiple-remove-button-arch', {
+      removeItemButton: true,
+      maxItemCount:15,
+      searchResultLimit:5,
+      renderChoiceLimit:15
+      });
+    
+    });
+  </script>
+  <script>
+    $(document).ready(function(){
+      var multipleCancelButton = new Choices('#choices-multiple-remove-button-weight', {
+      removeItemButton: true,
+      maxItemCount:15,
+      searchResultLimit:5,
+      renderChoiceLimit:15
+      });
+    
+    });
+  </script>
+  <script>
+    $(document).ready(function(){
+      var multipleCancelButton = new Choices('#choices-multiple-remove-button-noise', {
+      removeItemButton: true,
+      maxItemCount:15,
+      searchResultLimit:5,
+      renderChoiceLimit:15
+      });
+    
+    });
+  </script>
+
+  <script>
+    $(document).ready(function(){
+      var multipleCancelButton = new Choices('#choices-multiple-remove-button-test', {
+      removeItemButton: true,
+      maxItemCount:15,
+      searchResultLimit:5,
+      renderChoiceLimit:15
+      });
+    
+    });
+  </script>
+  <script type="text/javascript">
+    $('#choices-multiple-remove-button-test').change(function () {
+      var values = $('#choices-multiple-remove-button-test').val();
+      console.log(values)
+      $('#data').DataTable({
+        ajax: {
+          url: '/api/select_data',
+          data: function ( d ) {
+            console.log(d)
+            return JSON.stringify({"tests" : values});
+          },
+          type: 'POST',
+          contentType: 'application/json;charset=utf-8',
+        },
+        destroy: true,
+        columns: [
+          {data: 'name', title: "NAme"},
+          {data: 'age'},
+          {data: 'address', orderable: false},
+          {data: 'phone', orderable: false},
+          {data: 'email'}
+        ],
+      });
+      // var datatable = $('#data').DataTable();
+      // datatable.clear();
+      // datatable.rows.add([{'name': 'AA', 'age': 65, 'address': '6644 Davidson Harbor Suite 124, Michaelville, OK 82659', 'phone': '+1-958-585-5147x96365', 'email': 'thomaswilliam@yahoo.com'}]);
+      // datatable.draw();
+    });
+  </script>
+{% endblock %}

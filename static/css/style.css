@@ -1230,15 +1230,6 @@ h3 {
   margin-right: 7px;
 }
 
-/* line 1, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_slider.scss */
-.slider_bg_1 {
-  background-image: url(../img/overview.png);
-}
-
-/* line 4, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_slider.scss */
-.slider_bg_2 {
-  background-image: url(../img/overview.png);
-}
 
 /* line 8, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_slider.scss */
 .slider_area .single_slider {
@@ -1403,6 +1394,21 @@ h3 {
   }
 }
 
+.welcome_docmed_area .welcome_thumb .thumb_3 {
+  left: 0;
+}
+
+/* line 17, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_about.scss */
+.welcome_docmed_area .welcome_thumb .thumb_3 img {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  /* line 17, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_about.scss */
+  .welcome_docmed_area .welcome_thumb .thumb_3 img {
+    width: 100%;
+  }
+}
 /* line 47, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_about.scss */
 .welcome_docmed_area .welcome_docmed_info {
   padding-left: 90px;
