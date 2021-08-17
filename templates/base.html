@@ -24,6 +24,8 @@
     <link rel="stylesheet" href="../static/css/animate.css">
     <link rel="stylesheet" href="../static/css/slicknav.css">
     <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.25/css/dataTables.bootstrap5.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
     <!-- <link rel="stylesheet" href="css/responsive.css"> -->
 </head>
 
@@ -259,7 +261,7 @@
 
 	<!-- JS here -->
 	<script src="../static/js/vendor/modernizr-3.5.0.min.js"></script>
-	<script src="../static/js/vendor/jquery-1.12.4.min.js"></script>
+    <script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 	<script src="../static/js/popper.min.js"></script>
 	<script src="../static/js/bootstrap.min.js"></script>
 	<script src="../static/js/owl.carousel.min.js"></script>
@@ -271,7 +273,6 @@
 	<script src="../static/js/scrollIt.js"></script>
 	<script src="../static/js/jquery.scrollUp.min.js"></script>
 	<script src="../static/js/wow.min.js"></script>
-	<script src="../static/js/nice-select.min.js"></script>
 	<script src="../static/js/jquery.slicknav.min.js"></script>
 	<script src="../static/js/jquery.magnific-popup.min.js"></script>
 	<script src="../static/js/plugins.js"></script>
@@ -300,5 +301,10 @@
 
         });
     </script>
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.js"></script>
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.25/js/dataTables.bootstrap5.js"></script>
+    {% block scripts %}{% endblock %}
+    <script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script>
+    {% block scripts1 %}{% endblock %}
 </body>
 </html>

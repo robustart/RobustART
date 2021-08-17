@@ -4,6 +4,7 @@
 # Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
 
 from flask import Flask, render_template, request, abort, jsonify
+from flask_sqlalchemy import SQLAlchemy
 import re
 import json
 from sqlitedict import SqliteDict
@@ -17,6 +18,171 @@ import subprocess
 app = Flask(__name__)
 
 
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///sqlalchemy.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+db = SQLAlchemy(app)
+
+class Item(db.Model):
+    __tablename__ = 'leaderboard'
+    # 'Family', 'Architecture', 'Weight', 'Params(M)', 'Conv Params(M)', 'Flops(G)', 'Clean Acc', 'FGSM-(1-ASR)-8/255', 'FGSM-(1-ASR)-2/255', 'FGSM-(1-ASR)-0.5/255', 'PGD-Linf-8/255', 'PGD-Linf-2/255', 'PGD-Linf-0.5/255'
+    id = db.Column(db.Integer, primary_key=True)
+    Family = db.Column(db.String)
+    Architecture = db.Column(db.String)
+    Weight = db.Column(db.String)
+    Params = db.Column(db.Float)
+    Conv_Params = db.Column(db.Float)
+    Flops = db.Column(db.Float)
+    Clean_Acc = db.Column(db.Float)
+    FGSM_8 = db.Column(db.Float)
+    FGSM_2 = db.Column(db.Float)
+    FGSM_0_5 = db.Column(db.Float)
+    PGD_8 = db.Column(db.Float)
+    PGD_2 = db.Column(db.Float)
+    PGD_0_5 = db.Column(db.Float)
+
+    def to_dict(self, keys=None):
+        if keys:
+            return { key: getattr(self, key) for key in keys }
+        else:
+            return {
+                'Architecture': self.Architecture,
+                'Weight': self.Weight,
+                'Params': self.Params,
+                'Conv_Params': self.Conv_Params,
+                'Flops': self.Flops,
+                'Clean_Acc': self.Clean_Acc,
+                'FGSM_8': self.FGSM_8,
+                'FGSM_2': self.FGSM_2,
+                'FGSM_0_5': self.FGSM_0_5,
+                'PGD_8': self.PGD_8,
+                'PGD_2': self.PGD_2,
+                'PGD_0_5': self.PGD_0_5,
+            }
+
+
+db.create_all()
+
+DEFAULT_KEYS = ['Architecture', 'Weight', 'Params', 'Conv_Params', 'Flops', 'Clean_Acc']
+FGSM_NOISE = ['FGSM_8', 'FGSM_2', 'FGSM_0_5']
+
+@app.route('/api/data')
+def data():
+    query = Item.query
+
+    # search filter
+    search = request.args.get('search[value]')
+    if search:
+        query = query.filter(db.or_(
+            Item.Architecture.like(f'%{search}%'),
+            Item.Email.like(f'%{search}%')
+        ))
+    total_filtered = query.count()
+
+    # sorting
+    order = []
+    i = 0
+    while True:
+        col_index = request.args.get(f'order[{i}][column]')
+        if col_index is None:
+            break
+        col_name = request.args.get(f'columns[{col_index}][data]')
+        if col_name not in ['Architecture', 'Weight', 'Params']:
+            col_name = 'Architecture'
+        descending = request.args.get(f'order[{i}][dir]') == 'desc'
+        col = getattr(User, col_name)
+        if descending:
+            col = col.desc()
+        order.append(col)
+        i += 1
+    if order:
+        query = query.order_by(*order)
+
+    # pagination
+    start = request.args.get('start', type=int)
+    length = request.args.get('length', type=int)
+    query = query.offset(start).limit(length)
+
+    print(len([item.to_dict() for item in query]))
+    print(Item.query.count())
+    print([item.to_dict() for item in query][0])
+    # response
+    return {
+        'data': [item.to_dict(keys=DEFAULT_KEYS+FGSM_NOISE) for item in query],
+        'recordsFiltered': total_filtered,
+        'recordsTotal': Item.query.count(),
+        'draw': request.args.get('draw', type=int),
+    }
+
+@app.route('/api/select_data', methods=['POST'])
+def select_data():
+    query = Item.query
+
+    # search filter
+    print(request.json)
+    search = request.args.get('search[value]')
+    if search:
+        query = query.filter(db.or_(
+            Item.Architecture.like(f'%{search}%'),
+            Item.Weight.like(f'%{search}%')
+        ))
+
+    if request.json['arch']:
+        condition = [Item.Architecture.like(f'%{content}%') for content in request.json['arch'] ]
+        query = query.filter(db.or_(
+            *condition
+        ))
+
+    if request.json['weight']:
+        condition = [Item.Weight.like(f'%{content}%') for content in request.json['weight'] ]
+        query = query.filter(db.or_(
+            *condition
+        ))
+
+    total_filtered = query.count()
+
+    # sorting
+    order = []
+    i = 0
+    while True:
+        col_index = request.args.get(f'order[{i}][column]')
+        if col_index is None:
+            break
+        col_name = request.args.get(f'columns[{col_index}][data]')
+        if col_name not in ['Architecture', 'Weight', 'Params']:
+            col_name = 'Architecture'
+        descending = request.args.get(f'order[{i}][dir]') == 'desc'
+        col = getattr(User, col_name)
+        if descending:
+            col = col.desc()
+        order.append(col)
+        i += 1
+    if order:
+        query = query.order_by(*order)
+
+    # pagination
+    start = request.args.get('start', type=int)
+    length = request.args.get('length', type=int)
+    query = query.offset(start).limit(length)
+
+    if request.json['noise']:
+        from sqlalchemy.inspection import inspect
+        col_names = [ col.name for col in inspect(Item).columns ]
+        showing_names = []
+        for col_name in col_names:
+            for noise in request.json['noise']:
+                if col_name.startswith(noise):
+                    showing_names.append(col_name)
+        keys = DEFAULT_KEYS + showing_names
+    else:
+        keys = DEFAULT_KEYS + FGSM_NOISE
+
+    # response
+    return {
+        'data': [item.to_dict(keys=keys) for item in query],
+        'recordsFiltered': total_filtered,
+        'recordsTotal': Item.query.count(),
+        'draw': request.args.get('draw', type=int),
+    }
 
 # ----------------API后端----------------------
 """
@@ -72,7 +238,7 @@ def source():
 # results page已有结果展示
 @app.route('/results')
 def results():
-    return render_template('results.html')
+    return render_template('server_table.html')
 # results page已有结果分数据集
 @app.route('/results/dataset0')
 def results_dataset0():
@@ -82,9 +248,12 @@ def results_dataset0():
 def results_dataset1():
     return render_template('dataset1.html')
 
+@app.route('/elements')
+def elements():
+    return render_template('elements.html')
 
 # ----------------启动服务器----------------------
 if __name__ == '__main__':
-    app.run(debug=True)  # 开启debug模式后修改文件内容能够自动重启服务器
+    app.run(debug=True, host="10.4.236.81", port=1235)  # 开启debug模式后修改文件内容能够自动重启服务器
 
 # See PyCharm help at https://www.jetbrains.com/help/pycharm/
