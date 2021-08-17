@@ -18,40 +18,63 @@ import subprocess
 app = Flask(__name__)
 
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///db.sqlite'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///sqlalchemy.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
-
-class User(db.Model):
+class Item(db.Model):
+    __tablename__ = 'leaderboard'
+    # 'Family', 'Architecture', 'Weight', 'Params(M)', 'Conv Params(M)', 'Flops(G)', 'Clean Acc', 'FGSM-(1-ASR)-8/255', 'FGSM-(1-ASR)-2/255', 'FGSM-(1-ASR)-0.5/255', 'PGD-Linf-8/255', 'PGD-Linf-2/255', 'PGD-Linf-0.5/255'
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(64), index=True)
-    age = db.Column(db.Integer, index=True)
-    address = db.Column(db.String(256))
-    phone = db.Column(db.String(20))
-    email = db.Column(db.String(120))
+    Family = db.Column(db.String)
+    Architecture = db.Column(db.String)
+    Weight = db.Column(db.String)
+    Params = db.Column(db.Float)
+    Conv_Params = db.Column(db.Float)
+    Flops = db.Column(db.Float)
+    Clean_Acc = db.Column(db.Float)
+    FGSM_8 = db.Column(db.Float)
+    FGSM_2 = db.Column(db.Float)
+    FGSM_0_5 = db.Column(db.Float)
+    PGD_8 = db.Column(db.Float)
+    PGD_2 = db.Column(db.Float)
+    PGD_0_5 = db.Column(db.Float)
 
-    def to_dict(self):
-        return {
-            'name': self.name,
-            'age': self.age,
-            'address': self.address,
-            'phone': self.phone,
-            'email': self.email
-        }
+    def to_dict(self, keys=None):
+        if keys:
+            return { key: getattr(self, key) for key in keys }
+        else:
+            return {
+                'Architecture': self.Architecture,
+                'Weight': self.Weight,
+                'Params': self.Params,
+                'Conv_Params': self.Conv_Params,
+                'Flops': self.Flops,
+                'Clean_Acc': self.Clean_Acc,
+                'FGSM_8': self.FGSM_8,
+                'FGSM_2': self.FGSM_2,
+                'FGSM_0_5': self.FGSM_0_5,
+                'PGD_8': self.PGD_8,
+                'PGD_2': self.PGD_2,
+                'PGD_0_5': self.PGD_0_5,
+            }
+
 
 db.create_all()
 
+DEFAULT_KEYS = ['Architecture', 'Weight', 'Params', 'Conv_Params', 'Flops', 'Clean_Acc']
+FGSM_NOISE = ['FGSM_8', 'FGSM_2', 'FGSM_0_5']
+
 @app.route('/api/data')
 def data():
-    query = User.query
+    query = Item.query
 
     # search filter
     search = request.args.get('search[value]')
     if search:
         query = query.filter(db.or_(
-            User.name.like(f'%{search}%'),
-            User.email.like(f'%{search}%')
+            Item.Architecture.like(f'%{search}%'),
+            Item.Email.like(f'%{search}%')
         ))
     total_filtered = query.count()
 
@@ -63,8 +86,8 @@ def data():
         if col_index is None:
             break
         col_name = request.args.get(f'columns[{col_index}][data]')
-        if col_name not in ['name', 'age', 'email']:
-            col_name = 'name'
+        if col_name not in ['Architecture', 'Weight', 'Params']:
+            col_name = 'Architecture'
         descending = request.args.get(f'order[{i}][dir]') == 'desc'
         col = getattr(User, col_name)
         if descending:
@@ -79,38 +102,43 @@ def data():
     length = request.args.get('length', type=int)
     query = query.offset(start).limit(length)
 
-    print(len([user.to_dict() for user in query]))
-    print(User.query.count())
-    print([user.to_dict() for user in query][0])
+    print(len([item.to_dict() for item in query]))
+    print(Item.query.count())
+    print([item.to_dict() for item in query][0])
     # response
     return {
-        'data': [user.to_dict() for user in query],
+        'data': [item.to_dict(keys=DEFAULT_KEYS+FGSM_NOISE) for item in query],
         'recordsFiltered': total_filtered,
-        'recordsTotal': User.query.count(),
+        'recordsTotal': Item.query.count(),
         'draw': request.args.get('draw', type=int),
     }
 
 @app.route('/api/select_data', methods=['POST'])
 def select_data():
-    query = User.query
+    query = Item.query
 
     # search filter
     print(request.json)
     search = request.args.get('search[value]')
     if search:
         query = query.filter(db.or_(
-            User.name.like(f'%{search}%'),
-            User.email.like(f'%{search}%')
+            Item.Architecture.like(f'%{search}%'),
+            Item.Weight.like(f'%{search}%')
         ))
 
-    condition = [User.name.like(content) for content in request.json['tests'] ]
-    if request.json['tests']:
+    if request.json['arch']:
+        condition = [Item.Architecture.like(f'%{content}%') for content in request.json['arch'] ]
+        query = query.filter(db.or_(
+            *condition
+        ))
+
+    if request.json['weight']:
+        condition = [Item.Weight.like(f'%{content}%') for content in request.json['weight'] ]
         query = query.filter(db.or_(
             *condition
         ))
 
     total_filtered = query.count()
-    print(total_filtered)
 
     # sorting
     order = []
@@ -120,8 +148,8 @@ def select_data():
         if col_index is None:
             break
         col_name = request.args.get(f'columns[{col_index}][data]')
-        if col_name not in ['name', 'age', 'email']:
-            col_name = 'name'
+        if col_name not in ['Architecture', 'Weight', 'Params']:
+            col_name = 'Architecture'
         descending = request.args.get(f'order[{i}][dir]') == 'desc'
         col = getattr(User, col_name)
         if descending:
@@ -136,11 +164,23 @@ def select_data():
     length = request.args.get('length', type=int)
     query = query.offset(start).limit(length)
 
+    if request.json['noise']:
+        from sqlalchemy.inspection import inspect
+        col_names = [ col.name for col in inspect(Item).columns ]
+        showing_names = []
+        for col_name in col_names:
+            for noise in request.json['noise']:
+                if col_name.startswith(noise):
+                    showing_names.append(col_name)
+        keys = DEFAULT_KEYS + showing_names
+    else:
+        keys = DEFAULT_KEYS + FGSM_NOISE
+
     # response
     return {
-        'data': [user.to_dict() for user in query],
+        'data': [item.to_dict(keys=keys) for item in query],
         'recordsFiltered': total_filtered,
-        'recordsTotal': User.query.count(),
+        'recordsTotal': Item.query.count(),
         'draw': request.args.get('draw', type=int),
     }
 

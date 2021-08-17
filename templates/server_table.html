@@ -15,14 +15,15 @@
             <option value="ResNet-34">ResNet-34</option>
             <option value="ResNet-50">ResNet-50</option>
             <option value="ResNet-101">ResNet-101</option>
-            <option value="ResNet-152`">ResNet-152</option>
           </optgroup>
+          <! --
           <optgroup label="MobileNet-V2">
             <option value="MobileNet-V2-x0.5">MobileNet-V2-x0.5</option>
             <option value="MobileNet-V2-x0.75">MobileNet-V2-x0.75</option>
             <option value="MobileNet-V2-x1.0">MobileNet-V2-x1.0</option>
             <option value="MobileNet-V2-x1.4">MobileNet-V2-x1.4</option>
           </optgroup>
+          -->
         </select>
       </div>
     </div>
@@ -32,11 +33,15 @@
       </div>
       <div class="col-md-6">
         <select id="choices-multiple-remove-button-weight" placeholder="Select upto 5 tags" multiple>
+          <optgroup label="Naive">
+            <option value="Naive">Naive</option>
+          </optgroup>
           <optgroup label="Training Data">
-            <option value="Data-Aug">Data Augmentation</option>
+            <option value="ImageNet21K-Pretrain">ImageNet21K-Pretrain</option>
+            <option value="Aug">Aug</option>
           </optgroup>
           <optgroup label="Weight Adjustment">
-            <option value="Weight Averaging">Weight Averaging</option>
+            <option value="EMA">EMA</option>
           </optgroup>
         </select>
       </div>
@@ -51,20 +56,7 @@
             <option value="FGSM">FGSM</option>
           </optgroup>
           <optgroup label="Natural Noise">
-            <option value="ImageNet-C">ImageNet-C</option>
-          </optgroup>
-        </select>
-      </div>
-    </div>
-    <div class="row d-flex justify-content-center mt-30">
-      <div class="col-md-3">
-      <h3>Tests</h3>
-      </div>
-      <div class="col-md-6">
-        <select id="choices-multiple-remove-button-test" placeholder="Select upto 5 tags" multiple>
-          <optgroup label="Name">
-            <option value="Alec King">Alec King</option>
-            <option value="Greg Archer">Greg Archer</option>
+            <option value="PGD">PGD</option>
           </optgroup>
         </select>
       </div>
@@ -73,17 +65,6 @@
   <br />
   <div class="container">
   <table id="data" class="table table-striped">
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Age</th>
-        <th>Address</th>
-        <th>Phone Number</th>
-        <th>Email</th>
-      </tr>
-    </thead>
-    <tbody>
-    </tbody>
   </table>
   </div>
 {% endblock %}
@@ -94,11 +75,15 @@
       $('#data').DataTable({
         ajax: '/api/data',
         columns: [
-          {data: 'name'},
-          {data: 'age'},
-          {data: 'address', orderable: false},
-          {data: 'phone', orderable: false},
-          {data: 'email'}
+          {data: 'Architecture', title: 'Architecture'},
+          {data: 'Weight', title: 'Weight'},
+          {data: 'Params', title: 'Params', orderable: false},
+          {data: 'Conv_Params', title: 'Conv_Params', orderable: false},
+          {data: 'Flops', title: 'Flops'},
+          {data: 'Clean_Acc', title: 'Clean_Acc'},
+          {data: 'FGSM_8', title: 'FGSM_8'},
+          {data: 'FGSM_2', title: 'FGSM_2'},
+          {data: 'FGSM_0_5', title: 'FGSM_0_5'},
         ],
       });
     });
@@ -146,38 +131,91 @@
       removeItemButton: true,
       maxItemCount:15,
       searchResultLimit:5,
-      renderChoiceLimit:15
-      });
+      renderChoiceLimit:15 });
     
     });
   </script>
   <script type="text/javascript">
-    $('#choices-multiple-remove-button-test').change(function () {
-      var values = $('#choices-multiple-remove-button-test').val();
-      console.log(values)
-      $('#data').DataTable({
-        ajax: {
-          url: '/api/select_data',
-          data: function ( d ) {
-            console.log(d)
-            return JSON.stringify({"tests" : values});
-          },
-          type: 'POST',
-          contentType: 'application/json;charset=utf-8',
-        },
-        destroy: true,
-        columns: [
-          {data: 'name', title: "NAme"},
-          {data: 'age'},
-          {data: 'address', orderable: false},
-          {data: 'phone', orderable: false},
-          {data: 'email'}
-        ],
+    $('#choices-multiple-remove-button-noise').change(function () {
+      var arch_values = $('#choices-multiple-remove-button-arch').val();
+      var weight_values = $('#choices-multiple-remove-button-weight').val();
+      var noise_values = $('#choices-multiple-remove-button-noise').val();
+      var columns = [];
+      $.ajax({
+        url: '/api/select_data',
+        type: 'POST',
+        contentType: 'application/json;charset=utf-8',
+        data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
+        success: function (data) {
+          column = data['columns'];
+          data = data['data'];
+          columnNames = Object.keys(data[0]);
+          for (var i in columnNames) {
+              columns.push({mData: columnNames[i], data: columnNames[i], title: columnNames[i]})
+          }
+          $("#data").DataTable().destroy();
+          $("#data").empty();
+          $('#data').DataTable({
+            destroy: true,
+            data: data,
+            columns: columns,
+          });
+        }
       });
-      // var datatable = $('#data').DataTable();
-      // datatable.clear();
-      // datatable.rows.add([{'name': 'AA', 'age': 65, 'address': '6644 Davidson Harbor Suite 124, Michaelville, OK 82659', 'phone': '+1-958-585-5147x96365', 'email': 'thomaswilliam@yahoo.com'}]);
-      // datatable.draw();
+    });
+    $('#choices-multiple-remove-button-arch').change(function () {
+      var arch_values = $('#choices-multiple-remove-button-arch').val();
+      var weight_values = $('#choices-multiple-remove-button-weight').val();
+      var noise_values = $('#choices-multiple-remove-button-noise').val();
+      var columns = [];
+      $.ajax({
+        url: '/api/select_data',
+        type: 'POST',
+        contentType: 'application/json;charset=utf-8',
+        data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
+        success: function (data) {
+          column = data['columns'];
+          data = data['data'];
+          columnNames = Object.keys(data[0]);
+          for (var i in columnNames) {
+              columns.push({mData: columnNames[i], data: columnNames[i], title: columnNames[i]})
+          }
+          $("#data").DataTable().destroy();
+          $("#data").empty();
+          $('#data').DataTable({
+            destroy: true,
+            data: data,
+            columns: columns,
+          });
+        }
+      });
+    });
+    $('#choices-multiple-remove-button-weight').change(function () {
+      var arch_values = $('#choices-multiple-remove-button-arch').val();
+      var weight_values = $('#choices-multiple-remove-button-weight').val();
+      var noise_values = $('#choices-multiple-remove-button-noise').val();
+      var columns = [];
+      $.ajax({
+        url: '/api/select_data',
+        type: 'POST',
+        contentType: 'application/json;charset=utf-8',
+        data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
+        success: function (data) {
+          column = data['columns'];
+          data = data['data'];
+          columnNames = Object.keys(data[0]);
+          for (var i in columnNames) {
+              columns.push({mData: columnNames[i], data: columnNames[i], title: columnNames[i]})
+          }
+          $("#data").DataTable().destroy();
+          $("#data").empty();
+          $('#data').DataTable({
+            destroy: true,
+            data: data,
+            columns: columns,
+          });
+        }
+      });
     });
   </script>
 {% endblock %}
