@@ -74,6 +74,7 @@
     $(document).ready(function () {
       $('#data').DataTable({
         ajax: '/api/data',
+        scrollX: true,
         columns: [
           {data: 'Architecture', title: 'Architecture'},
           {data: 'Weight', title: 'Weight'},
@@ -156,6 +157,7 @@
           $("#data").DataTable().destroy();
           $("#data").empty();
           $('#data').DataTable({
+            scrollX: true,
             destroy: true,
             data: data,
             columns: columns,
