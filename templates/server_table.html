@@ -6,7 +6,7 @@
   <div class="container">
     <div class="row d-flex justify-content-center mt-30">
       <div class="col-md-3">
-      <h3>Achitectures</h3>
+      <h3 title="xxxxxtest">Achitectures</h3>
       </div>
       <div class="col-md-6">
         <select id="choices-multiple-remove-button-arch" placeholder="Select upto 5 tags" multiple>
@@ -29,7 +29,7 @@
     </div>
     <div class="row d-flex justify-content-center mt-30">
       <div class="col-md-3">
-      <h3>Training Techniques</h3>
+      <h3 title="techniques indicates that xxxxx">Training Techniques</h3>
       </div>
       <div class="col-md-6">
         <select id="choices-multiple-remove-button-weight" placeholder="Select upto 5 tags" multiple>
@@ -48,15 +48,15 @@
     </div>
     <div class="row d-flex justify-content-center mt-30">
       <div class="col-md-3">
-      <h3>Noises</h3>
+      <h3 title="Noises indicate different perturbations, such as FGSM, Corruptions, and System noises. The number after Title means xxx">Noises</h3>
       </div>
       <div class="col-md-6">
         <select id="choices-multiple-remove-button-noise" placeholder="Select upto 5 tags" multiple>
-          <optgroup label="Adversarial Noise">
+          <optgroup label="Adversarial Noise" title="dsadsad">
             <option value="FGSM">FGSM</option>
           </optgroup>
-          <optgroup label="Natural Noise">
-            <option value="PGD">PGD</option>
+          <optgroup label="Natural Noise" title="xxxxx">
+            <option value="PGD" title="xxxxx">PGD</option>
           </optgroup>
         </select>
       </div>
@@ -70,11 +70,18 @@
 {% endblock %}
 
 {% block scripts %}
+  <!-- <link rel="stylesheet" type="text/css" href="../static/css/jquery.minimalTips.css" />
+  <link rel="stylesheet" type="text/css" href="../static/css/htmleaf-demo.css"/> -->
+  <link rel="stylesheet" href="../static/css/tooltipify.min.css"></link>
+  <script type="text/javascript" src="../static/js/jquery-tooltipify.min.js"></script>
+	<!-- <script src="../static/js/jquery.minimalTips.js"></script> -->
   <script>
     $(document).ready(function () {
-      $('#data').DataTable({
-        ajax: '/api/data',
+      $(".container [title]").tooltipify();
+      var table = $('#data').DataTable({
         scrollX: true,
+        retrieve: true,
+        ajax: '/api/data',
         columns: [
           {data: 'Architecture', title: 'Architecture'},
           {data: 'Weight', title: 'Weight'},
@@ -125,7 +132,6 @@
     
     });
   </script>
-
   <script>
     $(document).ready(function(){
       var multipleCancelButton = new Choices('#choices-multiple-remove-button-test', {
@@ -157,10 +163,10 @@
           $("#data").DataTable().destroy();
           $("#data").empty();
           $('#data').DataTable({
-            scrollX: true,
             destroy: true,
             data: data,
             columns: columns,
+            scrollX: true,
           });
         }
       });
@@ -188,6 +194,7 @@
             destroy: true,
             data: data,
             columns: columns,
+            scrollX: true,
           });
         }
       });
@@ -215,6 +222,7 @@
             destroy: true,
             data: data,
             columns: columns,
+            scrollX: true,
           });
         }
       });

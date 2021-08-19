@@ -217,8 +217,32 @@ def get_info():
     else:
         return error('请求的信息有误'), 400
 
+@app.route('/api/sendmail', methods=['POST'])
+def send_mail():
+    data = request.json
+    name = data['name']
+    sender = data['sender']
+    subject = data['subject']
+    message = data['message']
+
+    receivers = ['xxxxxxx']  # TBD
+
+    # 三个参数：第一个为文本内容，第二个 plain 设置文本格式，第三个 utf-8 设置编码
+    info = MIMEText(message, "plain", "utf-8")
+    info['From'] = Header(sender, "utf-8")
+    info['To'] =  Header(receivers, "utf-8")
+
+    info['Subject'] = Header(subject, 'utf-8')
 
 
+    try:
+        smtpObj = smtplib.SMTP('localhost')
+        smtpObj.sendmail(sender, receivers, info.as_string())
+        print("send successfully.")
+        return success("Send email successfully!")
+    except smtplib.SMTPException:
+        print("Error: can not sent")
+        return error("Sorry, something wrong, can not send!")
 
 
 # ----------------页面----------------------
@@ -254,6 +278,6 @@ def elements():
 
 # ----------------启动服务器----------------------
 if __name__ == '__main__':
-    app.run(debug=True, host="10.4.236.81", port=1235)  # 开启debug模式后修改文件内容能够自动重启服务器
+    app.run(debug=True)  # 开启debug模式后修改文件内容能够自动重启服务器
 
 # See PyCharm help at https://www.jetbrains.com/help/pycharm/
