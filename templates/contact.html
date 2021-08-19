@@ -33,22 +33,22 @@ RobustBench
                             <div class="row">
                                 <div class="col-12">
                                     <div class="form-group">
-                                        <textarea id="message" class="form-control w-100" name="message" id="message" cols="30" rows="9" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter Message'" placeholder=" Name"></textarea>
+                                        <textarea id="message" class="form-control w-100" name="message"  cols="30" rows="9" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter Message'" placeholder=" Name"></textarea>
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
                                     <div class="form-group">
-                                        <input id="name" class="form-control valid" name="name" id="name" type="text" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter your name'" placeholder="Enter your name">
+                                        <input id="name" class="form-control valid" name="name"  type="text" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter your name'" placeholder="Enter your name">
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
                                     <div class="form-group">
-                                        <input id="sender" class="form-control valid" name="email" id="email" type="email" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter email address'" placeholder="Email">
+                                        <input id="sender" class="form-control valid" name="email" type="email" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter email address'" placeholder="Email">
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="form-group">
-                                        <input id="subject" class="form-control" name="subject" id="subject" type="text" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter Subject'" placeholder="Enter Subject">
+                                        <input id="subject" class="form-control" name="subject"  type="text" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter Subject'" placeholder="Enter Subject">
                                     </div>
                                 </div>
                             </div>
@@ -88,19 +88,30 @@ RobustBench
 {% block scripts %}
   <script>
     function sendmail() {
+        console.log("hello");
         var name = $("#name").val();
-        var sender = $("$sender").val();
+        var sender = $("#sender").val();
         var subject = $("#subject").val();
         var message = $("#message").val();
-        $.ajax({
-            url: '/api/sendmail',
-            type: 'POST',
-            contentType: 'application/json;charset=utf-8',
-            data: JSON.stringify({"name": name, "sender": sender, "subject": subject, "message": message}),
-            success: function (info) {
-            alert(info)
-            }
-        });
+        var isEmail = /^\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/;
+        if (!(isEmail.test(sender))) {
+            alert("Wrong email address !");
+        }
+        else{
+            console.log(name);
+            $.ajax({
+                url: '/api/sendmail',
+                type: 'POST',
+                contentType: 'application/json;charset=utf-8',
+                data: JSON.stringify({"name": name, "sender": sender, "subject": subject, "message": message}),
+                success: function (info) {
+                    alert(info['info']);
+                },
+                error: function(info){
+                    alert(info['error']);
+                }
+            });
+        }
     }
   </script>
 {% endblock %}

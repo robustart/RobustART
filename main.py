@@ -14,6 +14,10 @@ import shutil
 
 import psutil
 import subprocess
+#send email
+import smtplib
+from email.mime.text import MIMEText
+from email.header import Header
 
 app = Flask(__name__)
 
@@ -199,7 +203,7 @@ def success(info):
 
 #返回错误信息,HTTP 400 Bad Request
 def error(info):
-    return jsonify({'error':info}),400
+    return jsonify({'error':info})
 
 """
 注册不同路由api
@@ -225,18 +229,25 @@ def send_mail():
     subject = data['subject']
     message = data['message']
 
-    receivers = ['xxxxxxx']  # TBD
+    print(sender)
+
+
+    receivers = 'king_jk816@163.com'  # TBD
 
     # 三个参数：第一个为文本内容，第二个 plain 设置文本格式，第三个 utf-8 设置编码
     info = MIMEText(message, "plain", "utf-8")
-    info['From'] = Header(sender, "utf-8")
-    info['To'] =  Header(receivers, "utf-8")
+    info['From'] = sender
+    info['To'] =  receivers
+    info['Subject'] = subject + name
 
-    info['Subject'] = Header(subject, 'utf-8')
-
-
+    username = 'xxx'
+    password = 'xxx'
+    print(info)
     try:
-        smtpObj = smtplib.SMTP('localhost')
+        smtpObj = smtplib.SMTP_SSL('smtp.163.com')
+        print("1")
+        smtpObj.login(username, password)
+        print("2")
         smtpObj.sendmail(sender, receivers, info.as_string())
         print("send successfully.")
         return success("Send email successfully!")
