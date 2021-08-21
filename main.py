@@ -225,23 +225,23 @@ def get_info():
 def send_mail():
     data = request.json
     name = data['name']
-    sender = data['sender']
+    namemail = data['sender']
     subject = data['subject']
     message = data['message']
-
+    sender = "robustart.contact@gmail.com"
     print(sender)
 
 
-    receivers = 'king_jk816@163.com'  # TBD
+    receivers = 'robustart.contact@gmail.com'  # TBD
 
     # 三个参数：第一个为文本内容，第二个 plain 设置文本格式，第三个 utf-8 设置编码
     info = MIMEText(message, "plain", "utf-8")
     info['From'] = sender
     info['To'] =  receivers
-    info['Subject'] = subject + name
+    info['Subject'] = subject + name + namemail
 
-    username = 'xxx'
-    password = 'xxx'
+    username = 'robustart.contact@gmail.com'
+    password = '123!@#qwe'
     print(info)
     try:
         smtpObj = smtplib.SMTP_SSL('smtp.163.com')
