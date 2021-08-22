@@ -1,7 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}
-RobustBench
-{% endblock %}
+
 {% block head %}
 {% endblock %}
 
@@ -30,8 +28,8 @@ RobustBench
                     <div class="row">
                         <div class="col-xl-16">
                             <div class="slider_text ">
-                                <h3 style="text-align:center; font-family: math; font-size: 40px;"> <em><strong>Robust Benchmark</strong></em></h3></br>
-                                <p><b style="font-weight:bold ;font-family: math;font-size: 24px; color: rgb(0, 153, 255);"><em>RobustART</em></b> is the first comprehensive <b style="font-weight:bold ; font-size: 20px; color: rgb(0, 153, 255);">Robust</b>ness investigation benchmark on large-scale dataset ImageNet regarding <b style="font-weight:bold ; font-size: 20px; color: rgb(0, 153, 255);">AR</b>chitectural design (<strong style="font-size: large;font-weight: bold;">44</strong> human-designed off-the-shelf architectures and 600+ neural architecture searched networks) and <b style="font-weight:bold ; font-size: 20px; color: rgb(0, 153, 255);">T</b>raining techniques (<strong style="font-size: large;font-weight: bold;">10+</strong> general ones <em>e.g.</em>, extra training data, etc) towards diverse noises (adversarial, natural, and system noises). Our benchmark (including open-source toolkit, pre-trained model zoo, dataset, and analyses): <strong style="font-weight: bold;">(1)</strong> provides an open-sourced platform for researchers to conduct comprehensive evaluations via toolkits and quickly launch downstream applications using pre-trained models; <strong style="font-weight: bold;">(2)</strong> proposes a new framework with lots of analyses to better understand the mechanism of DNNs and design robust architectures. We will continuously contribute to build an open eco-system for the community.</p>
+                                <h3 style="text-align:center; font-size: 40px;"> <strong style="font-family: math;">Robust</strong><strong style="font-family: thisFontBit;">ART</strong></h3></br>
+                                <p><b style="font-weight:bold ; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ;font-size: 24px; color: #3566A2;">RobustART</b> is the first comprehensive <b style="font-weight:bold ; font-size: 20px; color: #3566A2;">Robust</b>ness investigation benchmark on large-scale dataset ImageNet regarding <b style="font-weight:bold ; font-size: 20px; color: #3566A2;">AR</b>chitectural design (<strong style="font-size: large;font-weight: bold;">44</strong> human-designed off-the-shelf architectures and <strong style="font-size: large;font-weight: bold;">1200+</strong> neural architecture searched networks) and <b style="font-weight:bold ; font-size: 20px; color: #3566A2;">T</b>raining techniques (<strong style="font-size: large;font-weight: bold;">10+</strong> general ones <em>e.g.</em>, extra training data, etc) towards diverse noises (adversarial, natural, and system noises). Our benchmark (including open-source toolkit, pre-trained model zoo, dataset, and analyses): <strong style="font-weight: bold;">(1)</strong> provides an open-sourced platform for researchers to conduct comprehensive evaluations via toolkits and quickly launch downstream applications using pre-trained models; <strong style="font-weight: bold;">(2)</strong> proposes a new framework with lots of analyses to better understand the mechanism of DNNs and design robust architectures. We will continuously contribute to build an open eco-system for the community.</p>
                             </div>
                         </div>
                         <div class="row text-center">
@@ -122,23 +120,27 @@ RobustBench
                     <div class="col-xs-6 col-lg-6">
                         <div class="section_title mb-55">
                             <h3 class="text-center">Contribution</h3>
-                            <p>Welcome to make contribution to RobustART! <br>
+                            Welcome to make contribution to RobustART! <br>
                             Contributions including but not limited to: <br>
                             1. Upload any model’s evaluation results of any robust dataset which are not included in current benchmark; <br>
                             2. Add model(s) for our RobustART.models API; <br>
                             3. Add metrics of other robust dataset for RobustART.metrics API; <br>
-                            4. Add new nosie type or adversarial type for RobustART.noise.AddNoise API</p>
+                            4. Add new nosie type or adversarial type for RobustART.noise.AddNoise API</p><br><br>
+                            To upload your contributions, click <a href="/contact" style="color: #3566A2;">here</a> to contact us !
                         </div>
                     </div>
                     <div class="col-xs-6 col-lg-6">
                         <div class="section_title text-center mb-55">
                             <h3>Citation</h3>
-                            <p>To reference this work (APIs, leaderboards, model zoo, conclusions, and paper), just copy the following citation: </p>
+                            To reference this work (APIs, leaderboards, model zoo, conclusions, and paper), just copy the following citation: 
                         </div>
                         <div class="experts_name text-center">
                             <h4>Bibtex</h4>
-                            <div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.0em .0em .0em .0em;padding:.2em .6em;text-align: left;">
-                                <pre style="margin: 0; line-height: 125%;"></pre><span style="color: #555555; font-weight: bold">@article</span>{croce2020robustbench,<br>title}
+                            <div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.0em .0em .0em .0em;padding:.2em .6em;text-align: left; font-family:'Times New Roman', Times, serif;">
+                                <pre style="margin: 0; line-height: 125%; font-family:'Times New Roman', Times, serif;"></pre><span style="color: #555555; font-weight: bold">@article</span>{croce2020robustbench,<br>title={RobustART: Benchmarking Robustness on Architecture Design and Training Techniques},<br>
+                                author={Shiyu Tang and Ruihao Gong and Yan Wang and Aishan Liu and Jiakai Wang and Xinyun Chen and Fengwei Yu and Xianglong Liu and Dawn Song and Alan Yuille and Philip H.S. Torr and Dacheng Tao},<br>
+                                journal={arXiv preprint arXiv:},<br>
+                                year={2021}}
                                 </pre>
                             </div>
                         </div>
@@ -159,109 +161,115 @@ RobustBench
                 </div>
             </div>
             <div class="row">
-                <div class="col-xl-12">
-                    <div class="expert_active owl-carousel">
-                        <div class="single_expert">
-                            <div class="expert_thumb">
-                                <img src="../static/img/about/jiakaiwang.JPG" alt="">
-                            </div>
-                            <div class="experts_name text-center">
-                                <h3>Shiyu Tang</h3>
-                                <span>Beihang University</span>
-                            </div>
-                        </div>
-                        <div class="single_expert">
-                            <div class="expert_thumb">
-                                <img src="../static/img/about/jiakaiwang.JPG" alt="">
-                            </div>
-                            <div class="experts_name text-center">
-                                <h3>Ruihao Gong</h3>
-                                <span>Beihang University, SenseTime</span>
-                            </div>
-                        </div>
-                        <div class="single_expert">
-                            <div class="expert_thumb">
-                                <img src="../static/img/about/jiakaiwang.JPG" alt="">
-                            </div>
-                            <div class="experts_name text-center">
-                                <h3>Aishan Liu</h3>
-                                <span>Beihang University</span>
-                            </div>
-                        </div>
-                        <div class="single_expert">
-                            <div class="expert_thumb">
-                                <img src="../static/img/about/jiakaiwang.JPG" alt="">
-                            </div>
-                            <div class="experts_name text-center">
-                                <h3>Yan Wang</h3>
-                                <span>SenseTime</span>
-                            </div>
-                        </div>
-                        <div class="single_expert">
-                            <div class="expert_thumb">
-                                <img src="../static/img/about/jiakaiwang.JPG" alt="">
-                            </div>
-                            <div class="experts_name text-center">
-                                <h3>Jiakai Wang</h3>
-                                <span>Beihang University</span>
-                            </div>
-                        </div>
-                        <div class="single_expert">
-                            <div class="expert_thumb">
-                                <img src="../static/img/about/jiakaiwang.JPG" alt="">
-                            </div>
-                            <div class="experts_name text-center">
-                                <h3>Xinyun Chen</h3>
-                                <span>UC Berkeley</span>
-                            </div>
-                        </div>
-                        <div class="single_expert">
-                            <div class="expert_thumb">
-                                <img src="../static/img/about/jiakaiwang.JPG" alt="">
-                            </div>
-                            <div class="experts_name text-center">
-                                <h3>Fengwei Yu</h3>
-                                <span>SenseTime</span>
-                            </div>
-                        </div>
-                        <div class="single_expert">
-                            <div class="expert_thumb">
-                                <img src="../static/img/about/jiakaiwang.JPG" alt="">
-                            </div>
-                            <div class="experts_name text-center">
-                                <h3>Xianglong Liu</h3>
-                                <span>Beihang University</span>
-                            </div>
-                        </div>
-                        <div class="single_expert">
-                            <div class="expert_thumb">
-                                <img src="../static/img/about/jiakaiwang.JPG" alt="">
-                            </div>
-                            <div class="experts_name text-center">
-                                <h3>Philip H.S</h3>
-                                <span>Oxford University</span>
-                            </div>
-                        </div>
-                        <div class="single_expert">
-                            <div class="expert_thumb">
-                                <img src="../static/img/about/jiakaiwang.JPG" alt="">
-                            </div>
-                            <div class="experts_name text-center">
-                                <h3>Dawn Song</h3>
-                                <span>Johns Hopkins University</span>
-                            </div>
-                        </div>
-                        <div class="single_expert">
-                            <div class="expert_thumb">
-                                <img src="../static/img/about/psb.JPG" alt="">
-                            </div>
-                            <div class="experts_name text-center">
-                                <h3>Dacheng Tao</h3>
-                                <span>JD Explore Academy</span>
-                            </div>
+                <!-- <div class="col-xl-12"> -->
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="../static/img/about/shiyutang.jpg" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="javascript:;">
+                                <h4>Shiyu Tang</h4>
+                            </a>
+                            <p class="text-muted">Beihang University</p>
                         </div>
                     </div>
-                </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="../static/img/about/ruihaogong.jpg" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="https://xhplus.github.io/">
+                                <h4>Ruihao Gong</h4>
+                            </a>
+                            <p class="text-muted">Beihang University, SenseTime</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="../static/img/about/aishan.png" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="http://sites.nlsde.buaa.edu.cn/~liuaishan/">
+                                <h4>Aishan Liu</h4>
+                            </a>
+                            <p class="text-muted">Beihang University</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="../static/img/about/yanwang.jpg" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="javascript:;">
+                                <h4>Yan Wang</h4>
+                            </a>
+                            <p class="text-muted">SenseTime</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="../static/img/about/jiakaiwang.JPG" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="http://www.buaa0110.github.io">
+                                <h4>Jiakai Wang</h4>
+                            </a>
+                            <p class="text-muted">Beihang University</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="../static/img/about/XinyunChen.jpg" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="https://jungyhuk.github.io">
+                                <h4>Xinyun Chen</h4>
+                            </a>
+                            <p class="text-muted">UC Berkeley</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="../static/img/about/FengweiYu.jpg" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="https://forwil.xyz">
+                                <h4>Fengwei Yu</h4>
+                            </a>
+                            <p class="text-muted">SenseTime</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="../static/img/about/xianglong.png" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="http://sites.nlsde.buaa.edu.cn/~xlliu/ ">
+                                <h4>Xianglong Liu</h4>
+                            </a>
+                            <p class="text-muted">Beihang University</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="../static/img/about/philiptorr.jpg" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="https://www.robots.ox.ac.uk/~phst/">
+                                <h4>Philip H.S</h4>
+                            </a>
+                            <p class="text-muted">Oxford University</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="../static/img/about/dawnsong.jpg" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="https://www2.eecs.berkeley.edu/Faculty/Homepages/song.html">
+                                <h4>Dawn Song</h4>
+                            </a>
+                            <p class="text-muted">UC Berkeley</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="../static/img/about/alanyuille.png" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="http://www.cs.jhu.edu/~ayuille/index.html">
+                                <h4>Alan Yuille</h4>
+                            </a>
+                            <p class="text-muted">Johns Hopkins University</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="../static/img/about/dacheng.png" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="https://www.sydney.edu.au/engineering/about/our-people/academic-staff/dacheng-tao.html">
+                                <h4>Dacheng Tao</h4>
+                            </a>
+                            <p class="text-muted">JD Explore Academy</p>
+                        </div>
+                    </div>
             </div>
         </div>
     </div>
