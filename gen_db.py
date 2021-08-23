@@ -26,9 +26,24 @@ class Item(Base):
     FGSM_8 = Column(Float)
     FGSM_2 = Column(Float)
     FGSM_0_5 = Column(Float)
-    PGD_8 = Column(Float)
-    PGD_2 = Column(Float)
-    PGD_0_5 = Column(Float)
+    PGDLi_8 = Column(Float)
+    PGDLi_2 = Column(Float)
+    PGDLi_0_5 = Column(Float)
+    AutoAccackLi_8 = Column(Float)
+    AutoAccackLi_2 = Column(Float)
+    AutoAccackLi_0_5 = Column(Float)
+    MIMLi_8 = Column(Float)
+    MIMLi_2 = Column(Float)
+    MIMLi_0_5 = Column(Float)
+    PGDL2_8 = Column(Float)
+    PGDL2_2 = Column(Float)
+    PGDL2_0_5 = Column(Float)
+    DDNL2_8 = Column(Float)
+    DDNL2_2 = Column(Float)
+    DDNL2_0_5 = Column(Float)
+    PGDL1_8 = Column(Float)
+    PGDL1_2 = Column(Float)
+    PGDL1_0_5 = Column(Float)
     def to_dict(self, keys=None):
         if keys:
             return { key: getattr(self, key) for key in keys }
@@ -43,11 +58,11 @@ class Item(Base):
 
 
 if __name__ == '__main__':
+
     Base.metadata.create_all(engine)
 
     data = get_data("data.xlsx")
     data = data['leaderboard']
-
     mysession = Session()
     importer = SQLTableImporter(mysession)
     adapter = SQLTableImportAdapter(Item)

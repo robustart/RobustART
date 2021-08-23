@@ -40,9 +40,24 @@ class Item(db.Model):
     FGSM_8 = db.Column(db.Float)
     FGSM_2 = db.Column(db.Float)
     FGSM_0_5 = db.Column(db.Float)
-    PGD_8 = db.Column(db.Float)
-    PGD_2 = db.Column(db.Float)
-    PGD_0_5 = db.Column(db.Float)
+    PGDLi_8 = db.Column(db.Float)
+    PGDLi_2 = db.Column(db.Float)
+    PGDLi_0_5 = db.Column(db.Float)
+    AutoAccackLi_8 = db.Column(db.Float)
+    AutoAccackLi_2 = db.Column(db.Float)
+    AutoAccackLi_0_5 = db.Column(db.Float)
+    MIMLi_8 = db.Column(db.Float)
+    MIMLi_2 = db.Column(db.Float)
+    MIMLi_0_5 = db.Column(db.Float)
+    PGDL2_8 = db.Column(db.Float)
+    PGDL2_2 = db.Column(db.Float)
+    PGDL2_0_5 = db.Column(db.Float)
+    DDNL2_8 = db.Column(db.Float)
+    DDNL2_2 = db.Column(db.Float)
+    DDNL2_0_5 = db.Column(db.Float)
+    PGDL1_8 = db.Column(db.Float)
+    PGDL1_2 = db.Column(db.Float)
+    PGDL1_0_5 = db.Column(db.Float)
 
     def to_dict(self, keys=None):
         if keys:
@@ -58,9 +73,10 @@ class Item(db.Model):
                 'FGSM_8': self.FGSM_8,
                 'FGSM_2': self.FGSM_2,
                 'FGSM_0_5': self.FGSM_0_5,
-                'PGD_8': self.PGD_8,
-                'PGD_2': self.PGD_2,
-                'PGD_0_5': self.PGD_0_5,
+                'PGDLi_8': self.PGDLi_8,
+                'PGDLi_2': self.PGDLi_2,
+                'PGDLi_0_5': self.PGDLi_0_5,
+                'AutoAccackLi_0_5': self.AutoAccackLi_0_5
             }
 
 
