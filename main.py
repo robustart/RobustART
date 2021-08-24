@@ -58,6 +58,29 @@ class Item(db.Model):
     PGDL1_8 = db.Column(db.Float)
     PGDL1_2 = db.Column(db.Float)
     PGDL1_0_5 = db.Column(db.Float)
+    ImageNet_A_acu = db.Column(db.Float)
+    ImageNet_A_rms = db.Column(db.Float)
+    ImageNet_A_aupra = db.Column(db.Float)
+    ImageNet_O_fpr95 = db.Column(db.Float)
+    ImageNet_O_auroc = db.Column(db.Float)
+    ImageNet_O_aupr = db.Column(db.Float)
+    ImageNet_P_nmfp = db.Column(db.Float)
+    ImageNet_C_mce = db.Column(db.Float)
+    ImageNet_S_resize_pbi = db.Column(db.Float)
+    ImageNet_S_resize_pna = db.Column(db.Float)
+    ImageNet_S_resize_pbo = db.Column(db.Float)
+    ImageNet_S_resize_pha = db.Column(db.Float)
+    ImageNet_S_resize_pcu = db.Column(db.Float)
+    ImageNet_S_resize_pla = db.Column(db.Float)
+    ImageNet_S_resize_one = db.Column(db.Float)
+    ImageNet_S_resize_obi = db.Column(db.Float)
+    ImageNet_S_resize_oar = db.Column(db.Float)
+    ImageNet_S_resize_ocu = db.Column(db.Float)
+    ImageNet_S_resize_ola = db.Column(db.Float)
+    ImageNet_S_decoder_p = db.Column(db.Float)
+    ImageNet_S_decoder_o = db.Column(db.Float)
+    ImageNet_S_decoder_f = db.Column(db.Float)
+    ImageNet_S_nstd = db.Column(db.Float)
 
     def to_dict(self, keys=None):
         if keys:
@@ -73,10 +96,11 @@ class Item(db.Model):
                 'FGSM_8': self.FGSM_8,
                 'FGSM_2': self.FGSM_2,
                 'FGSM_0_5': self.FGSM_0_5,
-                'PGDLi_8': self.PGDLi_8,
-                'PGDLi_2': self.PGDLi_2,
-                'PGDLi_0_5': self.PGDLi_0_5,
-                'AutoAttackLi_0_5': self.AutoAttackLi_0_5
+                'ImageNet_A_acu': self.ImageNet_A_acu,
+                'ImageNet_O_aupr': self.ImageNet_O_aupr,
+                'ImageNet_P_nmfp': self.ImageNet_P_nmfp,
+                'ImageNet_C_mce': self.ImageNet_C_mce,
+                'ImageNet_S_nstd': self.ImageNet_S_nstd
             }
 
 
@@ -121,13 +145,18 @@ def data():
     start = request.args.get('start', type=int)
     length = request.args.get('length', type=int)
     query = query.offset(start).limit(length)
-
     print(len([item.to_dict() for item in query]))
     print(Item.query.count())
     print([item.to_dict() for item in query][0])
     # response
+    data = [item.to_dict() for item in query]
+    #for idx in range(len(data)):
+    #    for key in list(data[idx].keys()):
+    #        data[idx][key+'aa'] = data[idx].pop(key)
+    #print(data)
+
     return {
-        'data': [item.to_dict(keys=DEFAULT_KEYS+FGSM_NOISE) for item in query],
+        'data': data,
         'recordsFiltered': total_filtered,
         'recordsTotal': Item.query.count(),
         'draw': request.args.get('draw', type=int),
@@ -183,7 +212,6 @@ def select_data():
     start = request.args.get('start', type=int)
     length = request.args.get('length', type=int)
     query = query.offset(start).limit(length)
-
     if request.json['noise']:
         from sqlalchemy.inspection import inspect
         col_names = [ col.name for col in inspect(Item).columns ]
@@ -244,23 +272,24 @@ def send_mail():
     namemail = data['sender']
     subject = data['subject']
     message = data['message']
-    sender = "robustart.contact@gmail.com"
+    sender = "robustart@yeah.net"
     print(sender)
 
 
-    receivers = 'robustart.contact@gmail.com'  # TBD
+    # receivers = 'robustart.contact@gmail.com'  # TBD
 
+    receivers = 'robustart@yeah.net'
     # 三个参数：第一个为文本内容，第二个 plain 设置文本格式，第三个 utf-8 设置编码
     info = MIMEText(message, "plain", "utf-8")
     info['From'] = sender
     info['To'] =  receivers
-    info['Subject'] = subject + name + namemail
+    info['Subject'] = subject + "from " + name + " : " + namemail
 
-    username = 'robustart.contact@gmail.com'
-    password = '123!@#qwe'
+    username = 'robustart@yeah.net'
+    password = 'UBFCABNJJNLKRZWI' #授权码
     print(info)
     try:
-        smtpObj = smtplib.SMTP_SSL('smtp.163.com')
+        smtpObj = smtplib.SMTP_SSL('smtp.yeah.net')
         print("1")
         smtpObj.login(username, password)
         print("2")
@@ -291,13 +320,13 @@ def source():
 def results():
     return render_template('server_table.html')
 # results page已有结果分数据集
-@app.route('/results/dataset0')
+@app.route('/results1')
 def results_dataset0():
-    return render_template('dataset0.html')
+    return render_template('server_table1.html')
 # results page已有结果分数据集
-@app.route('/results/dataset1')
+@app.route('/results2')
 def results_dataset1():
-    return render_template('dataset1.html')
+    return render_template('server_table2.html')
 
 @app.route('/elements')
 def elements():

@@ -115,7 +115,7 @@
       <div class="col-md-6">
         <select id="choices-multiple-remove-button-noise" placeholder="Select upto 5 tags" multiple>
           <optgroup label="Adversarial Noise" title="dsadsad">
-            <option value="FGSM">FGSM</option>
+            <option value="FGSM" selected="selected">FGSM</option>
             <option value="PGDLi">PGD-Linf</option>
             <option value="PGDL2">PGD-L1</option>
             <option value="PGDL2">PGD-L2</option>
@@ -157,9 +157,9 @@
           {data: 'Conv_Params', title: 'Conv_Params', orderable: false},
           {data: 'Flops', title: 'Flops'},
           {data: 'Clean_Acc', title: 'Clean_Acc'},
-          {data: 'FGSM_8', title: 'FGSM_8'},
-          {data: 'FGSM_2', title: 'FGSM_2'},
-          {data: 'FGSM_0_5', title: 'FGSM_0_5'},
+          {data: 'FGSM_8', title: 'FGSM Adv (ε=8/255)'},
+          {data: 'FGSM_2', title: 'FGSM Adv (ε=2/255)'},
+          {data: 'FGSM_0_5', title: 'FGSM Adv (ε=0.5/255)'},
         ],
       });
     });
@@ -222,11 +222,39 @@
         contentType: 'application/json;charset=utf-8',
         data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
         success: function (data) {
+          map_dict = {'Family': 'Family',
+                      'Architecture': 'Architecture',
+                      'Weight': 'Weight',
+                      'Params': 'Params',
+                      'Conv_Params': 'Conv_Params',
+                      'Flops': 'Flops',
+                      'Clean_Acc': 'Clean_Acc',
+                      'FGSM_8': 'FGSM Adv (ε=8/255)',
+                      'FGSM_2': 'FGSM Adv (ε=2/255)',
+                      'FGSM_0_5': 'FGSM Adv (ε=0.5/255)',
+                      'PGDLi_8': 'PGD-Linf Adv (ε=8/255)',
+                      'PGDLi_2': 'PGD-Linf Adv (ε=2/255)',
+                      'PGDLi_0_5': 'PGD-Linf Adv (ε=0.5/255)',
+                      'AutoAttackLi_8': 'AutoAttack-Linf (ε=8/255)',
+                      'AutoAttackLi_2': 'AutoAttack-Linf (ε=2/255)',
+                      'AutoAttackLi_0_5': 'AutoAttack-Linf (ε=0.5/255)',
+                      'MIMLi_8': 'MIM-Linf Adv (ε=8/255)',
+                      'MIMLi_2': 'MIM-Linf Adv (ε=2/255)',
+                      'MIMLi_0_5': 'MIM-Linf Adv (ε=0.5/255)',
+                      'PGDL2_8': 'PGD-L2 Adv (ε=8.0)',
+                      'PGDL2_2': 'PGD-L2 Adv (ε=2.0)',
+                      'PGDL2_0_5': 'PGD-L2 Adv (ε=0.5)',
+                      'DDNL2_8': 'DDN-L2 Adv (ε=8.0)',
+                      'DDNL2_2': 'DDN-L2 Adv (ε=2.0)',
+                      'DDNL2_0_5': 'DDN-L2 Adv (ε=0.5)',
+                      'PGDL1_8': 'PGD-L1 Adv (ε=1600)',
+                      'PGDL1_2': 'PGD-L1 Adv (ε=400)',
+                      'PGDL1_0_5': 'PGD-L1 Adv (ε=100)'}
           column = data['columns'];
           data = data['data'];
           columnNames = Object.keys(data[0]);
           for (var i in columnNames) {
-              columns.push({mData: columnNames[i], data: columnNames[i], title: columnNames[i]})
+              columns.push({mData: columnNames[i], data: columnNames[i], title: map_dict[columnNames[i]]})
           }
           $("#data").DataTable().destroy();
           $("#data").empty();
@@ -250,11 +278,39 @@
         contentType: 'application/json;charset=utf-8',
         data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
         success: function (data) {
+        map_dict = {'Family': 'Family',
+          'Architecture': 'Architecture',
+          'Weight': 'Weight',
+          'Params': 'Params',
+          'Conv_Params': 'Conv_Params',
+          'Flops': 'Flops',
+          'Clean_Acc': 'Clean_Acc',
+          'FGSM_8': 'FGSM Adv (ε=8/255)',
+          'FGSM_2': 'FGSM Adv (ε=2/255)',
+          'FGSM_0_5': 'FGSM Adv (ε=0.5/255)',
+          'PGDLi_8': 'PGD-Linf Adv (ε=8/255)',
+          'PGDLi_2': 'PGD-Linf Adv (ε=2/255)',
+          'PGDLi_0_5': 'PGD-Linf Adv (ε=0.5/255)',
+          'AutoAttackLi_8': 'AutoAttack-Linf (ε=8/255)',
+          'AutoAttackLi_2': 'AutoAttack-Linf (ε=2/255)',
+          'AutoAttackLi_0_5': 'AutoAttack-Linf (ε=0.5/255)',
+          'MIMLi_8': 'MIM-Linf Adv (ε=8/255)',
+          'MIMLi_2': 'MIM-Linf Adv (ε=2/255)',
+          'MIMLi_0_5': 'MIM-Linf Adv (ε=0.5/255)',
+          'PGDL2_8': 'PGD-L2 Adv (ε=8.0)',
+          'PGDL2_2': 'PGD-L2 Adv (ε=2.0)',
+          'PGDL2_0_5': 'PGD-L2 Adv (ε=0.5)',
+          'DDNL2_8': 'DDN-L2 Adv (ε=8.0)',
+          'DDNL2_2': 'DDN-L2 Adv (ε=2.0)',
+          'DDNL2_0_5': 'DDN-L2 Adv (ε=0.5)',
+          'PGDL1_8': 'PGD-L1 Adv (ε=1600)',
+          'PGDL1_2': 'PGD-L1 Adv (ε=400)',
+          'PGDL1_0_5': 'PGD-L1 Adv (ε=100)'}
           column = data['columns'];
           data = data['data'];
           columnNames = Object.keys(data[0]);
           for (var i in columnNames) {
-              columns.push({mData: columnNames[i], data: columnNames[i], title: columnNames[i]})
+              columns.push({mData: columnNames[i], data: columnNames[i], title: map_dict[columnNames[i]]})
           }
           $("#data").DataTable().destroy();
           $("#data").empty();
@@ -278,11 +334,39 @@
         contentType: 'application/json;charset=utf-8',
         data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
         success: function (data) {
+        map_dict = {'Family': 'Family',
+          'Architecture': 'Architecture',
+          'Weight': 'Weight',
+          'Params': 'Params',
+          'Conv_Params': 'Conv_Params',
+          'Flops': 'Flops',
+          'Clean_Acc': 'Clean_Acc',
+          'FGSM_8': 'FGSM Adv (ε=8/255)',
+          'FGSM_2': 'FGSM Adv (ε=2/255)',
+          'FGSM_0_5': 'FGSM Adv (ε=0.5/255)',
+          'PGDLi_8': 'PGD-Linf Adv (ε=8/255)',
+          'PGDLi_2': 'PGD-Linf Adv (ε=2/255)',
+          'PGDLi_0_5': 'PGD-Linf Adv (ε=0.5/255)',
+          'AutoAttackLi_8': 'AutoAttack-Linf (ε=8/255)',
+          'AutoAttackLi_2': 'AutoAttack-Linf (ε=2/255)',
+          'AutoAttackLi_0_5': 'AutoAttack-Linf (ε=0.5/255)',
+          'MIMLi_8': 'MIM-Linf Adv (ε=8/255)',
+          'MIMLi_2': 'MIM-Linf Adv (ε=2/255)',
+          'MIMLi_0_5': 'MIM-Linf Adv (ε=0.5/255)',
+          'PGDL2_8': 'PGD-L2 Adv (ε=8.0)',
+          'PGDL2_2': 'PGD-L2 Adv (ε=2.0)',
+          'PGDL2_0_5': 'PGD-L2 Adv (ε=0.5)',
+          'DDNL2_8': 'DDN-L2 Adv (ε=8.0)',
+          'DDNL2_2': 'DDN-L2 Adv (ε=2.0)',
+          'DDNL2_0_5': 'DDN-L2 Adv (ε=0.5)',
+          'PGDL1_8': 'PGD-L1 Adv (ε=1600)',
+          'PGDL1_2': 'PGD-L1 Adv (ε=400)',
+          'PGDL1_0_5': 'PGD-L1 Adv (ε=100)'}
           column = data['columns'];
           data = data['data'];
           columnNames = Object.keys(data[0]);
           for (var i in columnNames) {
-              columns.push({mData: columnNames[i], data: columnNames[i], title: columnNames[i]})
+              columns.push({mData: columnNames[i], data: columnNames[i], title: map_dict[columnNames[i]]})
           }
           $("#data").DataTable().destroy();
           $("#data").empty();
