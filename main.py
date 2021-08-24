@@ -43,9 +43,9 @@ class Item(db.Model):
     PGDLi_8 = db.Column(db.Float)
     PGDLi_2 = db.Column(db.Float)
     PGDLi_0_5 = db.Column(db.Float)
-    AutoAccackLi_8 = db.Column(db.Float)
-    AutoAccackLi_2 = db.Column(db.Float)
-    AutoAccackLi_0_5 = db.Column(db.Float)
+    AutoAttackLi_8 = db.Column(db.Float)
+    AutoAttackLi_2 = db.Column(db.Float)
+    AutoAttackLi_0_5 = db.Column(db.Float)
     MIMLi_8 = db.Column(db.Float)
     MIMLi_2 = db.Column(db.Float)
     MIMLi_0_5 = db.Column(db.Float)
@@ -76,7 +76,7 @@ class Item(db.Model):
                 'PGDLi_8': self.PGDLi_8,
                 'PGDLi_2': self.PGDLi_2,
                 'PGDLi_0_5': self.PGDLi_0_5,
-                'AutoAccackLi_0_5': self.AutoAccackLi_0_5
+                'AutoAttackLi_0_5': self.AutoAttackLi_0_5
             }
 
 

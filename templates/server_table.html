@@ -15,6 +15,64 @@
             <option value="ResNet-34">ResNet-34</option>
             <option value="ResNet-50">ResNet-50</option>
             <option value="ResNet-101">ResNet-101</option>
+            <option value="ResNet-152">ResNet-152</option>
+          </optgroup>
+          <optgroup label="ResNeXt">
+            <option value="ResNeXt-50-32x4d">ResNeXt-50-32x4d</option>
+            <option value="ResNeXt-101-32x8d">ResNeXt-101-32x8d</option>
+          </optgroup>
+          <optgroup label="WideResNet">
+            <option value="WideResNet-50-2">WideResNet-50-2</option>
+            <option value="WideResNet-101-2">WideResNet-101-2</option>
+          </optgroup>
+          <optgroup label="RegNetX">
+            <option value="RegNetX-400M">RegNetX-400M</option>
+            <option value="RegNetX-800M">RegNetX-800M</option>
+            <option value="RegNetX-1600M">RegNetX-1600M</option>
+            <option value="RegNetX-3200M">RegNetX-3200M</option>
+            <option value="RegNetX-6400M">RegNetX-6400M</option>
+          </optgroup>
+          <optgroup label="RepVGG">
+            <option value="RepVGG-A0">RepVGG-A0</option>
+            <option value="RepVGG-B3">RepVGG-B3</option>
+          </optgroup>
+          <optgroup label="ShuffleNetV2">
+            <option value="ShuffleNetV2-x0.5">ShuffleNetV2-x0.5</option>
+            <option value="ShuffleNetV2-x1.0">ShuffleNetV2-x1.0</option>
+            <option value="ShuffleNetV2-x1.5">ShuffleNetV2-x1.5</option>
+            <option value="ShuffleNetV2-x2.0">ShuffleNetV2-x2.0</option>
+          </optgroup>
+          <optgroup label="EfficientNet">
+            <option value="EfficientNet-B0">EfficientNet-B0</option>
+            <option value="EfficientNet-B1">EfficientNet-B1</option>
+            <option value="EfficientNet-B2">EfficientNet-B2</option>
+            <option value="EfficientNet-B3">EfficientNet-B3</option>
+            <option value="EfficientNet-B4">EfficientNet-B4</option>
+          </optgroup>
+          <optgroup label="MobileNet-V3-Large">
+            <option value="MobileNet-V3-x0.35">MobileNet-V3-x0.35</option>
+            <option value="MobileNet-V3-x0.5">MobileNet-V3-x0.5</option>
+            <option value="MobileNet-V3-x0.75">MobileNet-V3-x0.75</option>
+            <option value="MobileNet-V3-x1.0">MobileNet-V3-x1.0</option>
+            <option value="MobileNet-V3-x1.4">MobileNet-V3-x1.4</option>
+          </optgroup>
+          <optgroup label="DenseNet">
+            <option value="DenseNet-121">DenseNet-121</option>
+            <option value="DenseNet-169">DenseNet-169</option>
+            <option value="DenseNet-201">DenseNet-201</option>
+          </optgroup>
+          <optgroup label="ViT">
+            <option value="ViT-B/16">ViT-B/16</option>
+            <option value="ViT-B/32">ViT-B/32</option>
+          </optgroup>
+          <optgroup label="DeiT">
+            <option value="DeiT-Ti">DeiT-Ti</option>
+            <option value="DeiT-S">DeiT-S</option>
+            <option value="DeiT-B">DeiT-B</option>
+          </optgroup>
+          <optgroup label="Mixer">
+            <option value="Mixer-B/16">Mixer-B/16</option>
+            <option value="Mixer-L/16">Mixer-L/16</option>
           </optgroup>
           <! --
           <optgroup label="MobileNet-V2">
@@ -42,6 +100,10 @@
           </optgroup>
           <optgroup label="Weight Adjustment">
             <option value="EMA">EMA</option>
+            <option value="Label-Smoothing">Label-Smoothing</option>
+            <option value="Dropout">Dropout</option>
+            <option value="AdamW">AdamW</option>
+            <option Self-Supervision="AdamW">Self-Supervision</option>
           </optgroup>
         </select>
       </div>
@@ -54,6 +116,12 @@
         <select id="choices-multiple-remove-button-noise" placeholder="Select upto 5 tags" multiple>
           <optgroup label="Adversarial Noise" title="dsadsad">
             <option value="FGSM">FGSM</option>
+            <option value="PGDLi">PGD-Linf</option>
+            <option value="PGDL2">PGD-L1</option>
+            <option value="PGDL2">PGD-L2</option>
+            <option value="AutoAttackLi">AutoAttack-Linf</option>
+            <option value="MIMLi">MIM-Linf</option>
+            <option value="DDNL2">DDN-L2</option>
           </optgroup>
           <optgroup label="Natural Noise" title="xxxxx">
             <option value="PGD" title="xxxxx">PGD</option>
