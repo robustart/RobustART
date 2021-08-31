@@ -184,7 +184,8 @@ def select_data():
         ))
 
     if request.json['arch']:
-        condition = [Item.Architecture.like(f'%{content}%') for content in request.json['arch'] ]
+
+        condition = [Item.Architecture.like(f'{content}') for content in request.json['arch'] ]
         query = query.filter(db.or_(
             *condition
         ))
@@ -241,6 +242,7 @@ def select_data():
             if type(item) is float:
                 item = round(item, 3)
                 data[idx][key] = item
+    print(data)
     return {
         'data': data,
         'recordsFiltered': total_filtered,

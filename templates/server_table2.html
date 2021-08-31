@@ -219,6 +219,9 @@
         contentType: 'application/json;charset=utf-8',
         data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
         success: function (data) {
+          if(data['data'].length === 0){
+            alert('No data match the filter rules')
+          }
           map_dict = {'Family': 'Family',
                       'Architecture': 'Model Architecture',
                       'Weight': 'Training Technique',
@@ -326,6 +329,9 @@
         contentType: 'application/json;charset=utf-8',
         data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
         success: function (data) {
+        if(data['data'].length === 0){
+            alert('No data match the filter rules')
+        }
         map_dict = {'Family': 'Family',
                       'Architecture': 'Model Architecture',
                       'Weight': 'Training Technique',
@@ -433,6 +439,9 @@
         contentType: 'application/json;charset=utf-8',
         data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
         success: function (data) {
+        if(data['data'].length === 0){
+            alert('No data match the filter rules')
+        }
         map_dict = {'Family': 'Family',
                       'Architecture': 'Model Architecture',
                       'Weight': 'Training Technique',

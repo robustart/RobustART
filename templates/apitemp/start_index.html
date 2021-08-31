@@ -176,6 +176,12 @@
 </ul>
 <div class="section" id="common-setting">
 <span id="setting"></span><h2>Common Setting<a class="headerlink" href="#common-setting" title="Permalink to this headline">¶</a></h2>
+<p>If you want to use this project to train or evaluate model(s), you can choose to create a work directory for saving config, checkpoints, scripts etc.</p>
+<p>We have put some example for trainging or evlaluate. You can use it as follows</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span> exprs/exp/imagenet-a_o-loop
+bash run.sh
+</pre></div>
+</div>
 </div>
 <div class="section" id="add-noise">
 <span id="addnoise"></span><h2>Add Noise<a class="headerlink" href="#add-noise" title="Permalink to this headline">¶</a></h2>
@@ -214,6 +220,12 @@ srun -n8 --gpu <span class="s2">&quot;python -u -m RobustART.training.cls_solver
 </div>
 <div class="section" id="metrics">
 <span id="id1"></span><h2>Metrics<a class="headerlink" href="#metrics" title="Permalink to this headline">¶</a></h2>
+<p>We provided metrics APIs, so that you can use these APIs to evaluate results for ImageNet-A,O,P,C,S and Adv noise.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">RobustART.metrics</span> <span class="kn">import</span> <span class="n">ImageNetAEvaluator</span>
+<span class="n">metric</span> <span class="o">=</span> <span class="n">ImageNetAEvaluator</span><span class="p">()</span>
+<span class="n">metric</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="n">res_file</span><span class="p">)</span>
+</pre></div>
+</div>
 </div>
 </div>
 
