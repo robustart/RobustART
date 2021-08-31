@@ -107,6 +107,7 @@ class Item(db.Model):
 db.create_all()
 
 DEFAULT_KEYS = ['Architecture', 'Weight', 'Params', 'Conv_Params', 'Flops', 'Clean_Acc']
+COMMOM_KEYS = ['FGSM_8', 'ImageNet_A_acu', 'ImageNet_O_aupr', 'ImageNet_P_nmfp', 'ImageNet_C_mce', 'ImageNet_S_nstd']
 FGSM_NOISE = ['FGSM_8', 'FGSM_2', 'FGSM_0_5']
 
 @app.route('/api/data')
@@ -145,11 +146,18 @@ def data():
     start = request.args.get('start', type=int)
     length = request.args.get('length', type=int)
     query = query.offset(start).limit(length)
-    print(len([item.to_dict() for item in query]))
-    print(Item.query.count())
-    print([item.to_dict() for item in query][0])
+    #print(len([item.to_dict() for item in query]))
+    #print(Item.query.count())
+    #print([item.to_dict() for item in query][0])
     # response
+
     data = [item.to_dict() for item in query]
+    for idx in range(len(data)):
+        for key,item in data[idx].items():
+            #print(type(item))
+            if type(item) is float:
+                item = round(item, 3)
+                data[idx][key] = item
     #for idx in range(len(data)):
     #    for key in list(data[idx].keys()):
     #        data[idx][key+'aa'] = data[idx].pop(key)
@@ -222,11 +230,19 @@ def select_data():
                     showing_names.append(col_name)
         keys = DEFAULT_KEYS + showing_names
     else:
-        keys = DEFAULT_KEYS + FGSM_NOISE
+        keys = DEFAULT_KEYS + COMMOM_KEYS
 
     # response
+
+    data = [item.to_dict(keys=keys) for item in query]
+    for idx in range(len(data)):
+        for key,item in data[idx].items():
+            #print(type(item))
+            if type(item) is float:
+                item = round(item, 3)
+                data[idx][key] = item
     return {
-        'data': [item.to_dict(keys=keys) for item in query],
+        'data': data,
         'recordsFiltered': total_filtered,
         'recordsTotal': Item.query.count(),
         'draw': request.args.get('draw', type=int),
@@ -273,7 +289,7 @@ def send_mail():
     subject = data['subject']
     message = data['message']
     sender = "robustart@yeah.net"
-    print(sender)
+    #print(sender)
 
 
     # receivers = 'robustart.contact@gmail.com'  # TBD
@@ -287,7 +303,7 @@ def send_mail():
 
     username = 'robustart@yeah.net'
     password = 'UBFCABNJJNLKRZWI' #授权码
-    print(info)
+    #print(info)
     try:
         smtpObj = smtplib.SMTP_SSL('smtp.yeah.net')
         print("1")
@@ -332,6 +348,55 @@ def results_dataset1():
 def elements():
     return render_template('elements.html')
 
+############api 页面#################
+@app.route('/api')
+def api_start():
+    return render_template('apitemp/index.html')
+@app.route('/api/main')
+def api_main():
+    return render_template('apitemp/RobustART.html')
+@app.route('/api/metrics')
+def api_metric():
+    return render_template('apitemp/RobustART.metrics.html')
+@app.route('/api/model')
+def api_model():
+    return render_template('apitemp/RobustART.model.html')
+@app.route('/api/noise')
+def api_noise():
+    return render_template('apitemp/RobustART.noise.html')
+@app.route('/api/noise/add')
+def api_noise_add():
+    return render_template('apitemp/RobustART.noise.add_noise.html')
+@app.route('/api/noise/utils')
+def api_noise_utils():
+    return render_template('apitemp/RobustART.noise.utils.html')
+@app.route('/api/noise/utils_adv')
+def api_noise_utils_adv():
+    return render_template('apitemp/RobustART.noise.utils.adv.html')
+@app.route('/api/noise/utils_imagenetc')
+def api_noise_utils_imagenetc():
+    return render_template('apitemp/RobustART.noise.utils.imagenet_c.html')
+@app.route('/api/train')
+def api_train():
+    return render_template('apitemp/RobustART.train.html')
+@app.route('/api/modules')
+def api_modules():
+    return render_template('apitemp/modules.html')
+@app.route('/api/genindex')
+def api_genindex():
+    return render_template('apitemp/genindex.html')
+@app.route('/api/modindex')
+def api_modindex():
+    return render_template('apitemp/py-modindex.html')
+@app.route('/api/install_index')
+def api_insindex():
+    return render_template('apitemp/install_index.html')
+@app.route('/api/start_index')
+def api_startindex():
+    return render_template('apitemp/start_index.html')
+@app.route('/api/search')
+def api_search():
+    return render_template('apitemp/search.html')
 # ----------------启动服务器----------------------
 if __name__ == '__main__':
     app.run(debug=True)  # 开启debug模式后修改文件内容能够自动重启服务器

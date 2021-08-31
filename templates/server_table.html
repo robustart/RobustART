@@ -50,11 +50,11 @@
             <option value="EfficientNet-B4">EfficientNet-B4</option>
           </optgroup>
           <optgroup label="MobileNet-V3-Large">
-            <option value="MobileNet-V3-x0.35">MobileNet-V3-x0.35</option>
-            <option value="MobileNet-V3-x0.5">MobileNet-V3-x0.5</option>
-            <option value="MobileNet-V3-x0.75">MobileNet-V3-x0.75</option>
-            <option value="MobileNet-V3-x1.0">MobileNet-V3-x1.0</option>
-            <option value="MobileNet-V3-x1.4">MobileNet-V3-x1.4</option>
+            <option value="MobileNetV3-x0.35">MobileNet-V3-x0.35</option>
+            <option value="MobileNetV3-x0.5">MobileNet-V3-x0.5</option>
+            <option value="MobileNetV3-x0.75">MobileNet-V3-x0.75</option>
+            <option value="MobileNetV3-x1.0">MobileNet-V3-x1.0</option>
+            <option value="MobileNetV3-x1.4">MobileNet-V3-x1.4</option>
           </optgroup>
           <optgroup label="DenseNet">
             <option value="DenseNet-121">DenseNet-121</option>
@@ -74,14 +74,12 @@
             <option value="Mixer-B/16">Mixer-B/16</option>
             <option value="Mixer-L/16">Mixer-L/16</option>
           </optgroup>
-          <! --
           <optgroup label="MobileNet-V2">
-            <option value="MobileNet-V2-x0.5">MobileNet-V2-x0.5</option>
-            <option value="MobileNet-V2-x0.75">MobileNet-V2-x0.75</option>
-            <option value="MobileNet-V2-x1.0">MobileNet-V2-x1.0</option>
-            <option value="MobileNet-V2-x1.4">MobileNet-V2-x1.4</option>
+            <option value="MobileNetV2-x0.5">MobileNet-V2-x0.5</option>
+            <option value="MobileNetV2-x0.75">MobileNet-V2-x0.75</option>
+            <option value="MobileNetV2-x1.0">MobileNet-V2-x1.0</option>
+            <option value="MobileNetV2-x1.4">MobileNet-V2-x1.4</option>
           </optgroup>
-          -->
         </select>
       </div>
     </div>
@@ -99,11 +97,17 @@
             <option value="Aug">Aug</option>
           </optgroup>
           <optgroup label="Weight Adjustment">
-            <option value="EMA">EMA</option>
-            <option value="Label-Smoothing">Label-Smoothing</option>
+            <option value="No-EMA">No-EMA</option>
+            <option value="No-Label-Smoothing">No-Label-Smoothing</option>
             <option value="Dropout">Dropout</option>
             <option value="AdamW">AdamW</option>
-            <option Self-Supervision="AdamW">Self-Supervision</option>
+          </optgroup>
+          <optgroup label="Training Supervision">
+            <option value="KD">Knowledge Distillation</option>
+            <option value="Self-Supervision">Self-Supervision</option>
+          </optgroup>
+          <optgroup label="Adversarial Training">
+            <option value="Adv-training">Adversarial Training</option>
           </optgroup>
         </select>
       </div>
@@ -117,14 +121,11 @@
           <optgroup label="Adversarial Noise" title="dsadsad">
             <option value="FGSM" selected="selected">FGSM</option>
             <option value="PGDLi">PGD-Linf</option>
-            <option value="PGDL2">PGD-L1</option>
+            <option value="PGDL1">PGD-L1</option>
             <option value="PGDL2">PGD-L2</option>
             <option value="AutoAttackLi">AutoAttack-Linf</option>
             <option value="MIMLi">MIM-Linf</option>
             <option value="DDNL2">DDN-L2</option>
-          </optgroup>
-          <optgroup label="Natural Noise" title="xxxxx">
-            <option value="PGD" title="xxxxx">PGD</option>
           </optgroup>
         </select>
       </div>
@@ -151,12 +152,12 @@
         retrieve: true,
         ajax: '/api/data',
         columns: [
-          {data: 'Architecture', title: 'Architecture'},
-          {data: 'Weight', title: 'Weight'},
-          {data: 'Params', title: 'Params', orderable: false},
-          {data: 'Conv_Params', title: 'Conv_Params', orderable: false},
-          {data: 'Flops', title: 'Flops'},
-          {data: 'Clean_Acc', title: 'Clean_Acc'},
+          {data: 'Architecture', title: 'Model Architecture'},
+          {data: 'Weight', title: 'Training Technique'},
+          {data: 'Params', title: 'Params(M)', orderable: false},
+          {data: 'Conv_Params', title: 'Conv Params(M)', orderable: false},
+          {data: 'Flops', title: 'Flops(G)'},
+          {data: 'Clean_Acc', title: 'Clean Acc'},
           {data: 'FGSM_8', title: 'FGSM Adv (ε=8/255)'},
           {data: 'FGSM_2', title: 'FGSM Adv (ε=2/255)'},
           {data: 'FGSM_0_5', title: 'FGSM Adv (ε=0.5/255)'},
@@ -223,12 +224,12 @@
         data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
         success: function (data) {
           map_dict = {'Family': 'Family',
-                      'Architecture': 'Architecture',
-                      'Weight': 'Weight',
-                      'Params': 'Params',
-                      'Conv_Params': 'Conv_Params',
-                      'Flops': 'Flops',
-                      'Clean_Acc': 'Clean_Acc',
+                      'Architecture': 'Model Architecture',
+                      'Weight': 'Training Technique',
+                      'Params': 'Params(M)',
+                      'Conv_Params': 'Conv Params(M)',
+                      'Flops': 'Flops(G)',
+                      'Clean_Acc': 'Clean Acc',
                       'FGSM_8': 'FGSM Adv (ε=8/255)',
                       'FGSM_2': 'FGSM Adv (ε=2/255)',
                       'FGSM_0_5': 'FGSM Adv (ε=0.5/255)',
@@ -249,12 +250,63 @@
                       'DDNL2_0_5': 'DDN-L2 Adv (ε=0.5)',
                       'PGDL1_8': 'PGD-L1 Adv (ε=1600)',
                       'PGDL1_2': 'PGD-L1 Adv (ε=400)',
-                      'PGDL1_0_5': 'PGD-L1 Adv (ε=100)'}
+                      'PGDL1_0_5': 'PGD-L1 Adv (ε=100)',
+                      'ImageNet_A_acu': 'ImageNet-A Accuracy',
+                      'ImageNet_A_rms': 'ImageNet-A RMS Calib Error',
+                      'ImageNet_A_aupra': 'ImageNet-A AURRA',
+                      'ImageNet_O_fpr95': 'ImageNet-O FPR95',
+                      'ImageNet_O_auroc': 'ImageNet-O AUROC',
+                      'ImageNet_O_aupr': 'ImageNet-O AUPR',
+                      'ImageNet_P_nmfp': 'ImageNet-P NmFP',
+                      'ImageNet_C_mce': 'ImageNet-C 1-mCE',
+                      'ImageNet_S_resize_pbi': 'ImageNet-S Pillow/bilinear',
+                      'ImageNet_S_resize_pna': 'ImageNet-S Pillow/nearest',
+                      'ImageNet_S_resize_pbo': 'ImageNet-S Pillow/box',
+                      'ImageNet_S_resize_pha': 'ImageNet-S Pillow/hamming',
+                      'ImageNet_S_resize_pcu': 'ImageNet-S Pillow/cubic',
+                      'ImageNet_S_resize_pla': 'ImageNet-S Pillow/lanczos',
+                      'ImageNet_S_resize_one': 'ImageNet-S OpenCv/neares',
+                      'ImageNet_S_resize_obi': 'ImageNet-S OpenCv/bilinear',
+                      'ImageNet_S_resize_oar': 'ImageNet-S OpenCv/area',
+                      'ImageNet_S_resize_ocu': 'ImageNet-S OpenCv/cubic',
+                      'ImageNet_S_resize_ola': 'ImageNet-S OpenCv/lanczos',
+                      'ImageNet_S_decoder_p': 'ImageNet-S Pillow',
+                      'ImageNet_S_decoder_o': 'ImageNet-S OpenCv',
+                      'ImageNet_S_decoder_f': 'ImageNet-S FFmpeg',
+                      'ImageNet_S_nstd': 'ImageNet-S NStd'
+          }
           column = data['columns'];
           data = data['data'];
           columnNames = Object.keys(data[0]);
+          ids = [0,0,0,0,0,0]
           for (var i in columnNames) {
-              columns.push({mData: columnNames[i], data: columnNames[i], title: map_dict[columnNames[i]]})
+              if (columnNames[i] === 'Architecture'){
+                ids[0] = i
+              }
+              else if(columnNames[i] === 'Weight'){
+                ids[1] = i
+              }
+              else if(columnNames[i] === 'Params'){
+                ids[2] = i
+              }
+              else if(columnNames[i] === 'Conv_Params'){
+                ids[3] = i
+              }
+              else if(columnNames[i] === 'Flops'){
+                ids[4] = i
+              }
+              else if(columnNames[i] === 'Clean_Acc'){
+                ids[5] = i
+              }
+          }
+          for (var i in ids) {
+            columns.push({data: columnNames[ids[i]], title: map_dict[columnNames[ids[i]]]})
+          }
+          for (var i in columnNames) {
+              if ($.inArray(columnNames[i],['Architecture', 'Weight', 'Params', 'Conv_Params', 'Flops', 'Clean_Acc'])<0){
+                  columns.push({data: columnNames[i], title: map_dict[columnNames[i]]})
+              }
+
           }
           $("#data").DataTable().destroy();
           $("#data").empty();
@@ -279,38 +331,89 @@
         data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
         success: function (data) {
         map_dict = {'Family': 'Family',
-          'Architecture': 'Architecture',
-          'Weight': 'Weight',
-          'Params': 'Params',
-          'Conv_Params': 'Conv_Params',
-          'Flops': 'Flops',
-          'Clean_Acc': 'Clean_Acc',
-          'FGSM_8': 'FGSM Adv (ε=8/255)',
-          'FGSM_2': 'FGSM Adv (ε=2/255)',
-          'FGSM_0_5': 'FGSM Adv (ε=0.5/255)',
-          'PGDLi_8': 'PGD-Linf Adv (ε=8/255)',
-          'PGDLi_2': 'PGD-Linf Adv (ε=2/255)',
-          'PGDLi_0_5': 'PGD-Linf Adv (ε=0.5/255)',
-          'AutoAttackLi_8': 'AutoAttack-Linf (ε=8/255)',
-          'AutoAttackLi_2': 'AutoAttack-Linf (ε=2/255)',
-          'AutoAttackLi_0_5': 'AutoAttack-Linf (ε=0.5/255)',
-          'MIMLi_8': 'MIM-Linf Adv (ε=8/255)',
-          'MIMLi_2': 'MIM-Linf Adv (ε=2/255)',
-          'MIMLi_0_5': 'MIM-Linf Adv (ε=0.5/255)',
-          'PGDL2_8': 'PGD-L2 Adv (ε=8.0)',
-          'PGDL2_2': 'PGD-L2 Adv (ε=2.0)',
-          'PGDL2_0_5': 'PGD-L2 Adv (ε=0.5)',
-          'DDNL2_8': 'DDN-L2 Adv (ε=8.0)',
-          'DDNL2_2': 'DDN-L2 Adv (ε=2.0)',
-          'DDNL2_0_5': 'DDN-L2 Adv (ε=0.5)',
-          'PGDL1_8': 'PGD-L1 Adv (ε=1600)',
-          'PGDL1_2': 'PGD-L1 Adv (ε=400)',
-          'PGDL1_0_5': 'PGD-L1 Adv (ε=100)'}
+                      'Architecture': 'Model Architecture',
+                      'Weight': 'Training Technique',
+                      'Params': 'Params(M)',
+                      'Conv_Params': 'Conv Params(M)',
+                      'Flops': 'Flops(G)',
+                      'Clean_Acc': 'Clean Acc',
+                      'FGSM_8': 'FGSM Adv (ε=8/255)',
+                      'FGSM_2': 'FGSM Adv (ε=2/255)',
+                      'FGSM_0_5': 'FGSM Adv (ε=0.5/255)',
+                      'PGDLi_8': 'PGD-Linf Adv (ε=8/255)',
+                      'PGDLi_2': 'PGD-Linf Adv (ε=2/255)',
+                      'PGDLi_0_5': 'PGD-Linf Adv (ε=0.5/255)',
+                      'AutoAttackLi_8': 'AutoAttack-Linf (ε=8/255)',
+                      'AutoAttackLi_2': 'AutoAttack-Linf (ε=2/255)',
+                      'AutoAttackLi_0_5': 'AutoAttack-Linf (ε=0.5/255)',
+                      'MIMLi_8': 'MIM-Linf Adv (ε=8/255)',
+                      'MIMLi_2': 'MIM-Linf Adv (ε=2/255)',
+                      'MIMLi_0_5': 'MIM-Linf Adv (ε=0.5/255)',
+                      'PGDL2_8': 'PGD-L2 Adv (ε=8.0)',
+                      'PGDL2_2': 'PGD-L2 Adv (ε=2.0)',
+                      'PGDL2_0_5': 'PGD-L2 Adv (ε=0.5)',
+                      'DDNL2_8': 'DDN-L2 Adv (ε=8.0)',
+                      'DDNL2_2': 'DDN-L2 Adv (ε=2.0)',
+                      'DDNL2_0_5': 'DDN-L2 Adv (ε=0.5)',
+                      'PGDL1_8': 'PGD-L1 Adv (ε=1600)',
+                      'PGDL1_2': 'PGD-L1 Adv (ε=400)',
+                      'PGDL1_0_5': 'PGD-L1 Adv (ε=100)',
+                      'ImageNet_A_acu': 'ImageNet-A Accuracy',
+                      'ImageNet_A_rms': 'ImageNet-A RMS Calib Error',
+                      'ImageNet_A_aupra': 'ImageNet-A AURRA',
+                      'ImageNet_O_fpr95': 'ImageNet-O FPR95',
+                      'ImageNet_O_auroc': 'ImageNet-O AUROC',
+                      'ImageNet_O_aupr': 'ImageNet-O AUPR',
+                      'ImageNet_P_nmfp': 'ImageNet-P NmFP',
+                      'ImageNet_C_mce': 'ImageNet-C 1-mCE',
+                      'ImageNet_S_resize_pbi': 'ImageNet-S Pillow/bilinear',
+                      'ImageNet_S_resize_pna': 'ImageNet-S Pillow/nearest',
+                      'ImageNet_S_resize_pbo': 'ImageNet-S Pillow/box',
+                      'ImageNet_S_resize_pha': 'ImageNet-S Pillow/hamming',
+                      'ImageNet_S_resize_pcu': 'ImageNet-S Pillow/cubic',
+                      'ImageNet_S_resize_pla': 'ImageNet-S Pillow/lanczos',
+                      'ImageNet_S_resize_one': 'ImageNet-S OpenCv/neares',
+                      'ImageNet_S_resize_obi': 'ImageNet-S OpenCv/bilinear',
+                      'ImageNet_S_resize_oar': 'ImageNet-S OpenCv/area',
+                      'ImageNet_S_resize_ocu': 'ImageNet-S OpenCv/cubic',
+                      'ImageNet_S_resize_ola': 'ImageNet-S OpenCv/lanczos',
+                      'ImageNet_S_decoder_p': 'ImageNet-S Pillow',
+                      'ImageNet_S_decoder_o': 'ImageNet-S OpenCv',
+                      'ImageNet_S_decoder_f': 'ImageNet-S FFmpeg',
+                      'ImageNet_S_nstd': 'ImageNet-S NStd'
+          }
           column = data['columns'];
           data = data['data'];
           columnNames = Object.keys(data[0]);
+          ids = [0,0,0,0,0,0]
           for (var i in columnNames) {
-              columns.push({mData: columnNames[i], data: columnNames[i], title: map_dict[columnNames[i]]})
+              if (columnNames[i] === 'Architecture'){
+                ids[0] = i
+              }
+              else if(columnNames[i] === 'Weight'){
+                ids[1] = i
+              }
+              else if(columnNames[i] === 'Params'){
+                ids[2] = i
+              }
+              else if(columnNames[i] === 'Conv_Params'){
+                ids[3] = i
+              }
+              else if(columnNames[i] === 'Flops'){
+                ids[4] = i
+              }
+              else if(columnNames[i] === 'Clean_Acc'){
+                ids[5] = i
+              }
+          }
+          for (var i in ids) {
+            columns.push({data: columnNames[ids[i]], title: map_dict[columnNames[ids[i]]]})
+          }
+          for (var i in columnNames) {
+              if ($.inArray(columnNames[i],['Architecture', 'Weight', 'Params', 'Conv_Params', 'Flops', 'Clean_Acc'])<0){
+                  columns.push({data: columnNames[i], title: map_dict[columnNames[i]]})
+              }
+
           }
           $("#data").DataTable().destroy();
           $("#data").empty();
@@ -335,38 +438,89 @@
         data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
         success: function (data) {
         map_dict = {'Family': 'Family',
-          'Architecture': 'Architecture',
-          'Weight': 'Weight',
-          'Params': 'Params',
-          'Conv_Params': 'Conv_Params',
-          'Flops': 'Flops',
-          'Clean_Acc': 'Clean_Acc',
-          'FGSM_8': 'FGSM Adv (ε=8/255)',
-          'FGSM_2': 'FGSM Adv (ε=2/255)',
-          'FGSM_0_5': 'FGSM Adv (ε=0.5/255)',
-          'PGDLi_8': 'PGD-Linf Adv (ε=8/255)',
-          'PGDLi_2': 'PGD-Linf Adv (ε=2/255)',
-          'PGDLi_0_5': 'PGD-Linf Adv (ε=0.5/255)',
-          'AutoAttackLi_8': 'AutoAttack-Linf (ε=8/255)',
-          'AutoAttackLi_2': 'AutoAttack-Linf (ε=2/255)',
-          'AutoAttackLi_0_5': 'AutoAttack-Linf (ε=0.5/255)',
-          'MIMLi_8': 'MIM-Linf Adv (ε=8/255)',
-          'MIMLi_2': 'MIM-Linf Adv (ε=2/255)',
-          'MIMLi_0_5': 'MIM-Linf Adv (ε=0.5/255)',
-          'PGDL2_8': 'PGD-L2 Adv (ε=8.0)',
-          'PGDL2_2': 'PGD-L2 Adv (ε=2.0)',
-          'PGDL2_0_5': 'PGD-L2 Adv (ε=0.5)',
-          'DDNL2_8': 'DDN-L2 Adv (ε=8.0)',
-          'DDNL2_2': 'DDN-L2 Adv (ε=2.0)',
-          'DDNL2_0_5': 'DDN-L2 Adv (ε=0.5)',
-          'PGDL1_8': 'PGD-L1 Adv (ε=1600)',
-          'PGDL1_2': 'PGD-L1 Adv (ε=400)',
-          'PGDL1_0_5': 'PGD-L1 Adv (ε=100)'}
+                      'Architecture': 'Model Architecture',
+                      'Weight': 'Training Technique',
+                      'Params': 'Params(M)',
+                      'Conv_Params': 'Conv Params(M)',
+                      'Flops': 'Flops(G)',
+                      'Clean_Acc': 'Clean Acc',
+                      'FGSM_8': 'FGSM Adv (ε=8/255)',
+                      'FGSM_2': 'FGSM Adv (ε=2/255)',
+                      'FGSM_0_5': 'FGSM Adv (ε=0.5/255)',
+                      'PGDLi_8': 'PGD-Linf Adv (ε=8/255)',
+                      'PGDLi_2': 'PGD-Linf Adv (ε=2/255)',
+                      'PGDLi_0_5': 'PGD-Linf Adv (ε=0.5/255)',
+                      'AutoAttackLi_8': 'AutoAttack-Linf (ε=8/255)',
+                      'AutoAttackLi_2': 'AutoAttack-Linf (ε=2/255)',
+                      'AutoAttackLi_0_5': 'AutoAttack-Linf (ε=0.5/255)',
+                      'MIMLi_8': 'MIM-Linf Adv (ε=8/255)',
+                      'MIMLi_2': 'MIM-Linf Adv (ε=2/255)',
+                      'MIMLi_0_5': 'MIM-Linf Adv (ε=0.5/255)',
+                      'PGDL2_8': 'PGD-L2 Adv (ε=8.0)',
+                      'PGDL2_2': 'PGD-L2 Adv (ε=2.0)',
+                      'PGDL2_0_5': 'PGD-L2 Adv (ε=0.5)',
+                      'DDNL2_8': 'DDN-L2 Adv (ε=8.0)',
+                      'DDNL2_2': 'DDN-L2 Adv (ε=2.0)',
+                      'DDNL2_0_5': 'DDN-L2 Adv (ε=0.5)',
+                      'PGDL1_8': 'PGD-L1 Adv (ε=1600)',
+                      'PGDL1_2': 'PGD-L1 Adv (ε=400)',
+                      'PGDL1_0_5': 'PGD-L1 Adv (ε=100)',
+                      'ImageNet_A_acu': 'ImageNet-A Accuracy',
+                      'ImageNet_A_rms': 'ImageNet-A RMS Calib Error',
+                      'ImageNet_A_aupra': 'ImageNet-A AURRA',
+                      'ImageNet_O_fpr95': 'ImageNet-O FPR95',
+                      'ImageNet_O_auroc': 'ImageNet-O AUROC',
+                      'ImageNet_O_aupr': 'ImageNet-O AUPR',
+                      'ImageNet_P_nmfp': 'ImageNet-P NmFP',
+                      'ImageNet_C_mce': 'ImageNet-C 1-mCE',
+                      'ImageNet_S_resize_pbi': 'ImageNet-S Pillow/bilinear',
+                      'ImageNet_S_resize_pna': 'ImageNet-S Pillow/nearest',
+                      'ImageNet_S_resize_pbo': 'ImageNet-S Pillow/box',
+                      'ImageNet_S_resize_pha': 'ImageNet-S Pillow/hamming',
+                      'ImageNet_S_resize_pcu': 'ImageNet-S Pillow/cubic',
+                      'ImageNet_S_resize_pla': 'ImageNet-S Pillow/lanczos',
+                      'ImageNet_S_resize_one': 'ImageNet-S OpenCv/neares',
+                      'ImageNet_S_resize_obi': 'ImageNet-S OpenCv/bilinear',
+                      'ImageNet_S_resize_oar': 'ImageNet-S OpenCv/area',
+                      'ImageNet_S_resize_ocu': 'ImageNet-S OpenCv/cubic',
+                      'ImageNet_S_resize_ola': 'ImageNet-S OpenCv/lanczos',
+                      'ImageNet_S_decoder_p': 'ImageNet-S Pillow',
+                      'ImageNet_S_decoder_o': 'ImageNet-S OpenCv',
+                      'ImageNet_S_decoder_f': 'ImageNet-S FFmpeg',
+                      'ImageNet_S_nstd': 'ImageNet-S NStd'
+          }
           column = data['columns'];
           data = data['data'];
           columnNames = Object.keys(data[0]);
+          ids = [0,0,0,0,0,0]
           for (var i in columnNames) {
-              columns.push({mData: columnNames[i], data: columnNames[i], title: map_dict[columnNames[i]]})
+              if (columnNames[i] === 'Architecture'){
+                ids[0] = i
+              }
+              else if(columnNames[i] === 'Weight'){
+                ids[1] = i
+              }
+              else if(columnNames[i] === 'Params'){
+                ids[2] = i
+              }
+              else if(columnNames[i] === 'Conv_Params'){
+                ids[3] = i
+              }
+              else if(columnNames[i] === 'Flops'){
+                ids[4] = i
+              }
+              else if(columnNames[i] === 'Clean_Acc'){
+                ids[5] = i
+              }
+          }
+          for (var i in ids) {
+            columns.push({data: columnNames[ids[i]], title: map_dict[columnNames[ids[i]]]})
+          }
+          for (var i in columnNames) {
+              if ($.inArray(columnNames[i],['Architecture', 'Weight', 'Params', 'Conv_Params', 'Flops', 'Clean_Acc'])<0){
+                  columns.push({data: columnNames[i], title: map_dict[columnNames[i]]})
+              }
+
           }
           $("#data").DataTable().destroy();
           $("#data").empty();

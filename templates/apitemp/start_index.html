@@ -1,0 +1,268 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Get Started &mdash; RobustART 0.1 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="../../static/_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../static/_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../static/_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../static/_static/css/theme.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../static/_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../../static/_static/documentation_options.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../../static/_static/documentation_options.js"></script>
+        <script src="../../static/_static/jquery.js"></script>
+        <script src="../../static/_static/underscore.js"></script>
+        <script src="../../static/_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="../../static/_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="/api/genindex" />
+    <link rel="search" title="Search" href="/api/search" />
+    <link rel="next" title="RobustART APIs" href="/api/modules" />
+    <link rel="prev" title="Installation" href="/api/install_index" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="/" class="icon icon-home"> RobustART
+          
+
+          
+          </a>
+
+          
+            
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="/api/search" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="/api/install_index">Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#common-setting">Common Setting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#add-noise">Add Noise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#training-pipeline">Training Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evaluation-pipeline">Evaluation Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#metrics">Metrics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="/api/modules">RobustART APIs</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="/api">robustART</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="/api" class="icon icon-home"></a> &raquo;</li>
+        
+      <li>Get Started</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="../_sources/get_started/index.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="get-started">
+<h1>Get Started<a class="headerlink" href="#get-started" title="Permalink to this headline">¶</a></h1>
+<ul class="simple">
+<li><p><a class="reference internal" href="#setting"><span class="std std-ref">Common Setting</span></a></p></li>
+<li><p><a class="reference internal" href="#addnoise"><span class="std std-ref">Add Noise</span></a></p></li>
+<li><p><a class="reference internal" href="#metrics"><span class="std std-ref">Metrics</span></a></p></li>
+<li><p><a class="reference internal" href="#pipeline"><span class="std std-ref">Training Pipeline</span></a></p></li>
+</ul>
+<div class="section" id="common-setting">
+<span id="setting"></span><h2>Common Setting<a class="headerlink" href="#common-setting" title="Permalink to this headline">¶</a></h2>
+</div>
+<div class="section" id="add-noise">
+<span id="addnoise"></span><h2>Add Noise<a class="headerlink" href="#add-noise" title="Permalink to this headline">¶</a></h2>
+<p>You can use the AddNoise’s add_noise function to add multiple noise for one image or a batch of images
+The supported noise list is: [‘imagenet-s’, ‘imagenet-c’, ‘pgd_linf’, ‘pgd_l2’, ‘fgsm’, ‘autoattack_linf’, ‘mim_linf’, ‘pgd_l1’]</p>
+<p>Example of adding ImageNet-C noise for image</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">RobustART.noise</span> <span class="kn">import</span> <span class="n">AddNoise</span>
+<span class="n">NoiseClass</span> <span class="o">=</span> <span class="n">AddNoise</span><span class="p">(</span><span class="n">noise_type</span><span class="o">=</span><span class="s1">&#39;imagenet-c&#39;</span><span class="p">)</span>
+<span class="c1"># set the config of one kind of noise</span>
+<span class="n">NoiseClass</span><span class="o">.</span><span class="n">setconfig</span><span class="p">(</span><span class="n">corruption_name</span><span class="o">=</span><span class="s1">&#39;gaussian_noise&#39;</span><span class="p">)</span>
+<span class="n">image_addnoise</span> <span class="o">=</span> <span class="n">NoiseClass</span><span class="o">.</span><span class="n">add_noise</span><span class="p">(</span><span class="n">image</span><span class="o">=</span><span class="s1">&#39;test_input.jpeg&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="training-pipeline">
+<span id="pipeline"></span><h2>Training Pipeline<a class="headerlink" href="#training-pipeline" title="Permalink to this headline">¶</a></h2>
+<p>We provided cls_solver solver to train a model with a specific config</p>
+<p>Example of using base config to train a resnet50</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span> exprs/robust_baseline_exp/resnet/resnet50
+<span class="c1">#Change the python path to the root path</span>
+<span class="nv">PYTHONPATH</span><span class="o">=</span><span class="nv">$PYTHONPATH</span>:../../../../
+srun -n8 --gpu <span class="s2">&quot;python -u -m RobustART.training.cls_solver --config config.yaml&quot;</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="evaluation-pipeline">
+<h2>Evaluation Pipeline<a class="headerlink" href="#evaluation-pipeline" title="Permalink to this headline">¶</a></h2>
+<p>We evaluate model(s) of different dataset, we provides several solver to evaluate the model on one or some specific dataset(s)</p>
+<p>Example of evaluation on ImageNet-A and ImageNet-O dataset</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span> exprs/exp/imagenet-a_0-loop
+<span class="c1">#Change the python path to the root path</span>
+<span class="nv">PYTHONPATH</span><span class="o">=</span><span class="nv">$PYTHONPATH</span>:../../../
+srun -n8 --gpu <span class="s2">&quot;python -u -m RobustART.training.cls_solver --config config.yaml&quot;</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="metrics">
+<span id="id1"></span><h2>Metrics<a class="headerlink" href="#metrics" title="Permalink to this headline">¶</a></h2>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="/api/modules" class="btn btn-neutral float-right" title="RobustART APIs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="/api/install_index" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2021, wangyan.
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

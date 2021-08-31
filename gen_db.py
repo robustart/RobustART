@@ -69,6 +69,8 @@ class Item(Base):
     ImageNet_S_nstd = Column(Float)
 
     def to_dict(self, keys=None):
+        for key in keys:
+            print(type(key))
         if keys:
             return { key: getattr(self, key) for key in keys }
         else:
@@ -100,7 +102,7 @@ if __name__ == '__main__':
     exporter.append(adapter)
     data = get_data(exporter, file_type=DB_SQL)
     import json
-    print(json.dumps(list(data['leaderboard'])))
+    #print(json.dumps(list(data['leaderboard'])))
 
 # from pyexcel_io.database.querysets import QuerysetsReader
 # query_sets = mysession.query(Item).all()
