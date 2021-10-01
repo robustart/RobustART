@@ -94,7 +94,8 @@
           </optgroup>
           <optgroup label="Training Data">
             <option value="ImageNet21K-Pretrain">ImageNet21K-Pretrain</option>
-            <option value="Aug">Aug</option>
+            <option value="AugMix">AugMix</option>
+            <option value="Mixup">Mixup</option>
           </optgroup>
           <optgroup label="Weight Adjustment">
             <option value="No-EMA">No-EMA</option>
@@ -123,6 +124,7 @@
             <option value="PGDLi">PGD-Linf</option>
             <option value="PGDL1">PGD-L1</option>
             <option value="PGDL2">PGD-L2</option>
+            <option value="CWL2">CW-L2</option>
             <option value="AutoAttackLi">AutoAttack-Linf</option>
             <option value="MIMLi">MIM-Linf</option>
             <option value="DDNL2">DDN-L2</option>
@@ -254,6 +256,9 @@
                       'PGDL1_8': 'PGD-L1 Adv (ε=1600)',
                       'PGDL1_2': 'PGD-L1 Adv (ε=400)',
                       'PGDL1_0_5': 'PGD-L1 Adv (ε=100)',
+                      'CWL2_8': 'CW-L2 Adv (ε=8.0)',
+                      'CWL2_2': 'CW-L2 Adv (ε=2.0)',
+                      'CWL2_0_5': 'CW-L2 Adv (ε=0.5)',
                       'ImageNet_A_acu': 'ImageNet-A Accuracy',
                       'ImageNet_A_rms': 'ImageNet-A RMS Calib Error',
                       'ImageNet_A_aupra': 'ImageNet-A AURRA',

@@ -18,9 +18,7 @@
                             </div>
                         </div>
                         <div class="row text-center">
-                            <center>
                             <img src="../static/img/website_main.png" style="width: 1100px">
-                            </center>
                         </div>
                     </div>
                 </div>
@@ -28,7 +26,23 @@
         <!-- </div> -->
     </div>
     <!-- slider_area_end -->
-
+<div class="expert_doctors_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12">
+                    <ul class="demo2">
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> Experimental results have been updated and we have revised the paper with providing a new Discussion section.<a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2021.10.01</a></li>
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> We update new training adversarial attacks (C&W).<a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2021.09.30</a></li>
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> We update new training techniques (RandAugment).<a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2021.09.28</a></li>
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> We update some new evaluation metrics (RmCE, ECE).<a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2021.09.27</a></li>
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> We add C&W attack and update the evaluation results.<a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2021.09.19</a></li>
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> Welcome to follow our work! <a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2021.09.18</a></li>
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> We open-source the RobustART! <a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2021.09.01</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
     <!-- service_area_start -->
     <div class="service_area">
         <div class="container p-0">
@@ -267,6 +281,7 @@
 
 <!--javescript-->
 <script src="../static/js/vendor/jquery-1.12.4.min.js"></script>
+<script src="../static/js/jquery.bootstrap.newsbox.min.js"></script>
 <script type="text/javascript">
 
 			// NOTE: this about save apache path button clicks
@@ -287,5 +302,18 @@
 	            }
 	            });
 			})
+
+            //control news scroll
+            $(".demo2").bootstrapNews({
+            newsPerPage: 1,
+            autoplay: true,
+			pauseOnHover: true,
+			navigation: false,
+            direction: 'down',
+            newsTickerInterval: 3000,
+            onToDo: function () {
+                //console.log(this);
+            }
+            });
 		</script>
 {% endblock %}
