@@ -11,7 +11,7 @@ import json
 TEMPLATES_DIR = Path('templates')
 STATIC_DIR = Path('static')
 DOCS_DIR = Path('docs')
-BASE_URL = ''  # GitHub Pages 的 base URL，如果仓库名是 repo，则设为 '/repo'
+BASE_URL = '/Robust-ART'  # GitHub Pages 的 base URL，如果仓库名是 repo，则设为 '/repo'
 
 def fix_paths(content: str, is_html: bool = True) -> str:
     """修复路径，将相对路径改为适合 GitHub Pages 的路径"""
@@ -19,11 +19,10 @@ def fix_paths(content: str, is_html: bool = True) -> str:
     # 先处理相对路径，统一转换为绝对路径
     content = content.replace('../static/', '/static/')
     content = content.replace('./static/', '/static/')
-    # 处理没有前导斜杠的情况（但保留已有的 /static/）
     
     # 如果有 base URL，在所有绝对路径前添加 base URL
     if BASE_URL and BASE_URL != '':
-        # 替换所有以 / 开头的静态资源路径
+        # 先处理静态资源路径（避免重复处理）
         content = content.replace('src="/static/', f'src="{BASE_URL}/static/')
         content = content.replace("src='/static/", f"src='{BASE_URL}/static/")
         content = content.replace('href="/static/', f'href="{BASE_URL}/static/')
@@ -31,13 +30,18 @@ def fix_paths(content: str, is_html: bool = True) -> str:
         content = content.replace('url("/static/', f'url("{BASE_URL}/static/')
         content = content.replace("url('/static/", f"url('{BASE_URL}/static/")
         
-        # 修复其他页面链接
-        content = content.replace('href="/', f'href="{BASE_URL}/')
-        content = content.replace("href='/", f"href='{BASE_URL}/")
-        content = content.replace('action="/', f'action="{BASE_URL}/')
-        content = content.replace("action='/", f"action='{BASE_URL}/")
-        content = content.replace('src="/', f'src="{BASE_URL}/')
-        content = content.replace("src='/", f"src='{BASE_URL}/")
+        # 修复其他页面链接（但要避免重复处理已经包含 base URL 的路径）
+        # 只处理以 / 开头但不以 BASE_URL 开头的路径
+        import re
+        # 处理 href="/xxx" 但不包含 BASE_URL 的情况
+        content = re.sub(rf'href="/(?!{BASE_URL[1:]})', f'href="{BASE_URL}/', content)
+        content = re.sub(rf"href='/(?!{BASE_URL[1:]})", f"href='{BASE_URL}/", content)
+        # 处理 action="/xxx"
+        content = re.sub(rf'action="/(?!{BASE_URL[1:]})', f'action="{BASE_URL}/', content)
+        content = re.sub(rf"action='/(?!{BASE_URL[1:]})", f"action='{BASE_URL}/", content)
+        # 处理 src="/xxx"（但排除已经处理过的 /static/）
+        content = re.sub(rf'src="/(?!{BASE_URL[1:]}|static/)', f'src="{BASE_URL}/', content)
+        content = re.sub(rf"src='/(?!{BASE_URL[1:]}|static/)", f"src='{BASE_URL}/", content)
     
     return content
 

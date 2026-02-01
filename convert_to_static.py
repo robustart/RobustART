@@ -4,6 +4,9 @@
 """
 from pathlib import Path
 
+# 与 generate_static.py 中的 BASE_URL 保持一致
+BASE_URL = '/Robust-ART'
+
 def add_static_scripts(html_file: Path):
     """在 HTML 文件中添加静态数据加载脚本"""
     with open(html_file, 'r', encoding='utf-8') as f:
@@ -13,9 +16,9 @@ def add_static_scripts(html_file: Path):
     if 'data-loader.js' in content and 'api-patch.js' in content:
         return  # 已经处理过
     
-    # 添加脚本标签
-    scripts = '''    <script src="/static/js/data-loader.js"></script>
-    <script src="/static/js/api-patch.js"></script>'''
+    # 添加脚本标签（使用 base URL）
+    scripts = f'''    <script src="{BASE_URL}/static/js/data-loader.js"></script>
+    <script src="{BASE_URL}/static/js/api-patch.js"></script>'''
     
     # 在 </body> 之前添加
     if '</body>' in content:

@@ -7,6 +7,19 @@
 let cachedData = null;
 
 /**
+ * 获取 base URL（自动检测）
+ */
+function getBaseUrl() {
+    const pathname = window.location.pathname;
+    // 如果路径是 /Robust-ART/xxx.html，base URL 是 /Robust-ART
+    // 如果路径是 /xxx.html，base URL 是 ''
+    if (pathname.startsWith('/Robust-ART')) {
+        return '/Robust-ART';
+    }
+    return '';
+}
+
+/**
  * 加载数据文件
  */
 async function loadData() {
@@ -15,8 +28,14 @@ async function loadData() {
     }
     
     try {
+        const baseUrl = getBaseUrl();
         // 尝试多个可能的路径
-        const possiblePaths = ['/data.json', './data.json', '../data.json'];
+        const possiblePaths = [
+            `${baseUrl}/data.json`,
+            '/data.json',
+            './data.json',
+            '../data.json'
+        ];
         let lastError = null;
         
         for (const path of possiblePaths) {
