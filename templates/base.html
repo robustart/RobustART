@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="../static/css/slicknav.css">
     <link rel="stylesheet" href="../static/css/style.css">
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.25/css/dataTables.bootstrap5.css">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
+	<link rel="stylesheet" href="https://unpkg.com/choices.js/public/assets/styles/choices.min.css">
     <!-- <link rel="stylesheet" href="css/responsive.css"> -->
 </head>
 
@@ -90,7 +90,7 @@
 										<li><a href="/source">Model Zoo</a></li>
                                         <li><a href="/contact">Contact</a></li>
 										<li><a href="https://github.com/DIG-Beihang/RobustART">Toolkit</a></li>
-										<li><a href="https://openreview.net/forum?id=wu1qmnC32fB">Paper</a></li>
+										<li><a href="https://arxiv.org/pdf/2109.05211.pdf">Paper</a></li>
                                     </ul>
                                 </nav>
                             </div>
@@ -110,45 +110,25 @@
 		<div class="footer_top">
 			<div class="container">
 				<div class="row">
-					<div class="col-xl-4 col-md-6 col-lg-4">
-						<div class="footer_widget">
-							<div class="footer_logo">
-								<a href="#">
-									<img src="../static/img/logo_footer1-3.png" width="200px" alt="">
-								</a>
+					<div class="col-xl-3 col-md-6 col-lg-3">
+						<div class="footer_widget" style="margin-top:10%;">
+							<div class="footer_logo" style="align-items: center;margin-bottom: 0px;">
+								<!-- <a href="#"> -->
+									<img src="../static/img/logo_footer1-3.png" width="90%" alt="">
+								<!-- </a> -->
 							</div>
-							<p style="padding-left: 15%;">
-									RobustART.
+							<p style="padding-left: 15%;font-size:large;">
+									RobustART. <iframe src="https://ghbtns.com/github-btn.html?user=DIG-Beihang&repo=RobustART&type=star&count=true&size=small" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
 							</p>
-							<!-- <div class="socail_links">
-								<ul>
-									<li>
-										<a href="#">
-											<i class="ti-linkedin"></i>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<i class="ti-github"></i>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<i class="fa fa-google-plus"></i>
-										</a>
-									</li>
-								</ul>
-							</div> -->
-
 						</div>
 					</div>
-					<div class="col-xl-2 offset-xl-1 col-md-6 col-lg-3">
+					<div class="col-xl-2 col-md-6 col-lg-2">
 						<div class="footer_widget">
 							<h3 class="footer_title">
 									Ducuments
 							</h3>
 							<ul>
-								<li><a href="#">Paper</a></li>
+								<li><a href="https://arxiv.org/pdf/2109.05211.pdf">Paper</a></li>
 								<li><a href="http://39.103.180.134:9998/">Method API</a></li>
 								<li><a href="https://github.com/DIG-Beihang/RobustART">Released codes</a></li>
 							</ul>
@@ -167,7 +147,7 @@
 							</ul>
 						</div>
 					</div>
-					<div class="col-xl-3 col-md-6 col-lg-3">
+					<div class="col-xl-2 col-md-6 col-lg-2">
 						<div class="footer_widget">
 							<h3 class="footer_title">
 									Address
@@ -179,7 +159,30 @@
 							</ul>
 						</div>
 					</div>
+					<div class="col-xl-3 col-md-6 col-lg-2">
+						<table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
+							<tbody><tr>
+							<td width="100%" align="middle">
+							<p align="center" style="width: 80% ">
+								<script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=bUCDQLlUsq_Pa4uJplp4VWV8KXjHWKpKS75SMOHnTr0"></script>
+							</p></td>
+							</tr>
+							</tbody>
+							</table>
 				</div>
+			</div>
+				<!-- <div class="row">
+					<table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
+						<tbody><tr>
+						<td width="100%" align="middle">
+						<p align="center" style="width: 100% ">
+						<script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=qq8MT_oSoUYk02rXMCrx61IGe3LXvDIHSIgP2ou8k48"></script>
+						</p></td>
+						</tr>
+						</tbody>
+						</table>
+
+				</div> -->
 			</div>
 		</div>
 		<div class="copy-right_text">
@@ -204,6 +207,7 @@
 <!-- form itself end -->
 
 	<!-- JS here -->
+	<script src="https://upcdn.b0.upaiyun.com/libs/jquery/jquery-2.0.2.min.js"></script>
 	<script src="../static/js/vendor/modernizr-3.5.0.min.js"></script>
 <!--    <script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>-->
 	<script src="../static/js/popper.min.js"></script>
@@ -248,7 +252,7 @@
     <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.js"></script>
     <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.25/js/dataTables.bootstrap5.js"></script>
     {% block scripts %}{% endblock %}
-    <script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script>
+    <script src="https://unpkg.com/choices.js/public/assets/scripts/choices.min.js"></script>
     {% block scripts1 %}{% endblock %}
 </body>
 </html>

@@ -1,0 +1,394 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>RobustART.noise.utils.imagenet_c package &mdash; robustART 0.1 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="index.html" class="icon icon-home"> robustART
+          
+
+          
+          </a>
+
+          
+            
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <!-- Local TOC -->
+              <div class="local-toc"><ul>
+<li><a class="reference internal" href="#">RobustART.noise.utils.imagenet_c package</a><ul>
+<li><a class="reference internal" href="#submodules">Submodules</a></li>
+<li><a class="reference internal" href="#module-RobustART.noise.utils.imagenet_c.corruptions">RobustART.noise.utils.imagenet_c.corruptions module</a></li>
+<li><a class="reference internal" href="#module-RobustART.noise.utils.imagenet_c">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</div>
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">robustART</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li>RobustART.noise.utils.imagenet_c package</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="_sources/RobustART.noise.utils.imagenet_c.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="robustart-noise-utils-imagenet-c-package">
+<h1>RobustART.noise.utils.imagenet_c package<a class="headerlink" href="#robustart-noise-utils-imagenet-c-package" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Permalink to this headline">¶</a></h2>
+</div>
+<div class="section" id="module-RobustART.noise.utils.imagenet_c.corruptions">
+<span id="robustart-noise-utils-imagenet-c-corruptions-module"></span><h2>RobustART.noise.utils.imagenet_c.corruptions module<a class="headerlink" href="#module-RobustART.noise.utils.imagenet_c.corruptions" title="Permalink to this headline">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.MotionImage">
+<em class="property"><span class="pre">class</span> </em><span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">MotionImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blob</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pseudo</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorspace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extract</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interlace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampling_factors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.MotionImage" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">wand.image.Image</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.MotionImage.motion_blur">
+<span class="sig-name descname"><span class="pre">motion_blur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.MotionImage.motion_blur" title="Permalink to this definition">¶</a></dt>
+<dd><p>Apply a Gaussian blur along an <code class="docutils literal notranslate"><span class="pre">angle</span></code> direction. This
+simulates motion movement.</p>
+<dl class="field-list simple">
+<dt class="field-odd">See</dt>
+<dd class="field-odd"><p>Example of <span class="xref std std-ref">motion_blur</span>.</p>
+</dd>
+<dt class="field-even">Parameters</dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>radius</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">numbers.Real</span></code>) – Aperture size of the Gaussian operator.</p></li>
+<li><p><strong>sigma</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">numbers.Real</span></code>) – Standard deviation of the Gaussian operator.</p></li>
+<li><p><strong>angle</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">numbers.Real</span></code>) – Apply the effect along this angle.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 0.5.4.</span></p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.brightness">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">brightness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.brightness" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.clipped_zoom">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">clipped_zoom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">img</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zoom_factor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.clipped_zoom" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.contrast">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">contrast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.contrast" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.defocus_blur">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">defocus_blur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.defocus_blur" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.disk">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">disk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">radius</span></em>, <em class="sig-param"><span class="pre">alias_blur=0.1</span></em>, <em class="sig-param"><span class="pre">dtype=&lt;class</span> <span class="pre">'numpy.float32'&gt;</span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.disk" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.elastic_transform">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">elastic_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.elastic_transform" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.fgsm">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">fgsm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_net</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.fgsm" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.fog">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">fog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.fog" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.frost">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">frost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.frost" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.gaussian_blur">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">gaussian_blur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.gaussian_blur" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.gaussian_noise">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">gaussian_noise</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.gaussian_noise" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.glass_blur">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">glass_blur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.glass_blur" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.impulse_noise">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">impulse_noise</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.impulse_noise" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.jpeg_compression">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">jpeg_compression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.jpeg_compression" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.motion_blur">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">motion_blur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.motion_blur" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.pixelate">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">pixelate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.pixelate" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.plasma_fractal">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">plasma_fractal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mapsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">256</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wibbledecay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.plasma_fractal" title="Permalink to this definition">¶</a></dt>
+<dd><p>Generate a heightmap using diamond-square algorithm.
+Return square 2d array, side length ‘mapsize’, of floats in range 0-255.
+‘mapsize’ must be a power of two.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.saturate">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">saturate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.saturate" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.shot_noise">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">shot_noise</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.shot_noise" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.snow">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">snow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.snow" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.spatter">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">spatter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.spatter" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.speckle_noise">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">speckle_noise</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.speckle_noise" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corruptions.zoom_blur">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.corruptions.</span></span><span class="sig-name descname"><span class="pre">zoom_blur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corruptions.zoom_blur" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="section" id="module-RobustART.noise.utils.imagenet_c">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-RobustART.noise.utils.imagenet_c" title="Permalink to this headline">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.noise.utils.imagenet_c.corrupt">
+<span class="sig-prename descclassname"><span class="pre">RobustART.noise.utils.imagenet_c.</span></span><span class="sig-name descname"><span class="pre">corrupt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">corruption_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">corruption_number</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-</span> <span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.noise.utils.imagenet_c.corrupt" title="Permalink to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – image to corrupt; a PIL image</p></li>
+<li><p><strong>severity</strong> – strength with which to corrupt x; an integer in [0, 5]</p></li>
+<li><p><strong>corruption_name</strong> – specifies which corruption function to call;</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="simple">
+<dt>must be one of ‘gaussian_noise’, ‘shot_noise’, ‘impulse_noise’, ‘defocus_blur’,</dt><dd><p>‘glass_blur’, ‘motion_blur’, ‘zoom_blur’, ‘snow’, ‘frost’, ‘fog’,
+‘brightness’, ‘contrast’, ‘elastic_transform’, ‘pixelate’, ‘jpeg_compression’,
+‘speckle_noise’, ‘gaussian_blur’, ‘spatter’, ‘saturate’;
+the last four are validation functions</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>corruption_number</strong> – the position of the corruption_name in the above list;</p>
+</dd>
+</dl>
+<p>an integer in [0, 18]; useful for easy looping; 15, 16, 17, 18 are validation corruption numbers
+:return: the image in numpy corrupted by a corruption function at the given severity; same shape as input</p>
+</dd></dl>
+
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2021, wangyan.
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

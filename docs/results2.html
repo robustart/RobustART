@@ -1,0 +1,812 @@
+<!doctype html>
+
+<title>RobustART</title>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Docmed</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- <link rel="manifest" href="site.webmanifest"> -->
+    <link rel="shortcut icon" type="image/x-icon" href="/static/img/logo_title.png">
+    <!-- Place favicon.ico in the root directory -->
+
+    <!-- CSS here -->
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="/static/css/magnific-popup.css">
+    <link rel="stylesheet" href="/static/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/css/themify-icons.css">
+    <link rel="stylesheet" href="/static/css/nice-select.css">
+    <link rel="stylesheet" href="/static/css/flaticon.css">
+    <link rel="stylesheet" href="/static/css/gijgo.css">
+    <link rel="stylesheet" href="/static/css/animate.css">
+    <link rel="stylesheet" href="/static/css/slicknav.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.25/css/dataTables.bootstrap5.css">
+	<link rel="stylesheet" href="https://unpkg.com/choices.js/public/assets/styles/choices.min.css">
+    <!-- <link rel="stylesheet" href="css/responsive.css"> -->
+</head>
+
+<body>
+    <!--[if lte IE 9]>
+	<p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+        <![endif]-->
+
+    <!-- header-start -->
+    <header>
+        <div class="header-area ">
+            <!-- <div class="header-top_area">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-6 col-md-6 ">
+                            <div class="social_media_links">
+                                <a href="#">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                                <a href="#">
+                                    <i class="fa fa-github"></i>
+                                </a>
+                                <a href="#">
+                                    <i class="fa fa-google-plus"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-md-6">
+                            <div class="short_contact_list">
+                                <ul>
+                                    <li><a href="#"> <i class="fa fa-envelope"></i> info@docmed.com</a></li>
+                                    <li><a href="#"> <i class="fa fa-phone"></i> 160160</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+            <div id="sticky-header" class="main-header-area">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-xl-3 col-lg-2">
+                            <div class="logo">
+                                <a href="/">
+                                    <img src="/static/img/logo.png" width="163px"  alt="">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-xl-7 col-lg-7">
+                            <div class="main-menu  d-none d-lg-block">
+                                <nav>
+                                    <ul id="navigation">
+                                        <li><a class="active" href="/">Home</a></li>
+                                        <li><a>LeaderBoards <i class="ti-angle-down"></i></a>
+                                            <ul class="submenu">
+                                                <li><a href="/results">Adversarial noises</a></li>
+												<li><a href="/results1">Natural noises</a></li>
+												<li><a href="/results2">System noises</a></li>
+                                            </ul>
+                                        </li>
+										<li><a href="/api">API Docs</a></li>
+										<li><a href="/source">Model Zoo</a></li>
+                                        <li><a href="/contact">Contact</a></li>
+										<li><a href="https://github.com/DIG-Beihang/RobustART">Toolkit</a></li>
+										<li><a href="https://arxiv.org/pdf/2109.05211.pdf">Paper</a></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="mobile_menu d-block d-lg-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- header-end -->
+	
+  <div class="container">
+    <div class="row d-flex justify-content-center mt-30">
+      <div class="col-md-3">
+      <h3 title="Different human-designed off-the-shelf architectures from various model families, such as ResNets, EfficientNets, ViTs, etc.">Achitectures</h3>
+      </div>
+      <div class="col-md-6">
+        <select id="choices-multiple-remove-button-arch" placeholder="Select upto 5 tags" multiple>
+          <optgroup label="ResNet">
+            <option value="ResNet-18">ResNet-18</option>
+            <option value="ResNet-34">ResNet-34</option>
+            <option value="ResNet-50">ResNet-50</option>
+            <option value="ResNet-101">ResNet-101</option>
+            <option value="ResNet-152">ResNet-152</option>
+          </optgroup>
+          <optgroup label="ResNeXt">
+            <option value="ResNeXt-50-32x4d">ResNeXt-50-32x4d</option>
+            <option value="ResNeXt-101-32x8d">ResNeXt-101-32x8d</option>
+          </optgroup>
+          <optgroup label="WideResNet">
+            <option value="WideResNet-50-2">WideResNet-50-2</option>
+            <option value="WideResNet-101-2">WideResNet-101-2</option>
+          </optgroup>
+          <optgroup label="RegNetX">
+            <option value="RegNetX-400M">RegNetX-400M</option>
+            <option value="RegNetX-800M">RegNetX-800M</option>
+            <option value="RegNetX-1600M">RegNetX-1600M</option>
+            <option value="RegNetX-3200M">RegNetX-3200M</option>
+            <option value="RegNetX-6400M">RegNetX-6400M</option>
+          </optgroup>
+          <optgroup label="RepVGG">
+            <option value="RepVGG-A0">RepVGG-A0</option>
+            <option value="RepVGG-B3">RepVGG-B3</option>
+          </optgroup>
+          <optgroup label="ShuffleNetV2">
+            <option value="ShuffleNetV2-x0.5">ShuffleNetV2-x0.5</option>
+            <option value="ShuffleNetV2-x1.0">ShuffleNetV2-x1.0</option>
+            <option value="ShuffleNetV2-x1.5">ShuffleNetV2-x1.5</option>
+            <option value="ShuffleNetV2-x2.0">ShuffleNetV2-x2.0</option>
+          </optgroup>
+          <optgroup label="EfficientNet">
+            <option value="EfficientNet-B0">EfficientNet-B0</option>
+            <option value="EfficientNet-B1">EfficientNet-B1</option>
+            <option value="EfficientNet-B2">EfficientNet-B2</option>
+            <option value="EfficientNet-B3">EfficientNet-B3</option>
+            <option value="EfficientNet-B4">EfficientNet-B4</option>
+          </optgroup>
+          <optgroup label="MobileNet-V3-Large">
+            <option value="MobileNetV3-x0.35">MobileNet-V3-x0.35</option>
+            <option value="MobileNetV3-x0.5">MobileNet-V3-x0.5</option>
+            <option value="MobileNetV3-x0.75">MobileNet-V3-x0.75</option>
+            <option value="MobileNetV3-x1.0">MobileNet-V3-x1.0</option>
+            <option value="MobileNetV3-x1.4">MobileNet-V3-x1.4</option>
+          </optgroup>
+          <optgroup label="DenseNet">
+            <option value="DenseNet-121">DenseNet-121</option>
+            <option value="DenseNet-169">DenseNet-169</option>
+            <option value="DenseNet-201">DenseNet-201</option>
+          </optgroup>
+          <optgroup label="ViT">
+            <option value="ViT-B/16">ViT-B/16</option>
+            <option value="ViT-B/32">ViT-B/32</option>
+          </optgroup>
+          <optgroup label="DeiT">
+            <option value="DeiT-Ti">DeiT-Ti</option>
+            <option value="DeiT-S">DeiT-S</option>
+            <option value="DeiT-B">DeiT-B</option>
+          </optgroup>
+          <optgroup label="Mixer">
+            <option value="Mixer-B/16">Mixer-B/16</option>
+            <option value="Mixer-L/16">Mixer-L/16</option>
+          </optgroup>
+          <! --
+          <optgroup label="MobileNet-V2">
+            <option value="MobileNetV2-x0.5">MobileNet-V2-x0.5</option>
+            <option value="MobileNetV2-x0.75">MobileNet-V2-x0.75</option>
+            <option value="MobileNetV2-x1.0">MobileNet-V2-x1.0</option>
+            <option value="MobileNetV2-x1.4">MobileNet-V2-x1.4</option>
+          </optgroup>
+          -->
+          <optgroup label="Swin-Transformer">
+            <option value="Swin-Transformer-Ti">Swin-Transformer-Ti</option>
+            <option value="Swin-Transformer-S">Swin-Transformer-S</option>
+            <option value="Swin-Transformer-B">Swin-Transformer-B</option>
+          </optgroup>
+          <optgroup label="ViTAE">
+            <option value="ViTAE-Ti">ViTAE-Ti</option>
+            <option value="ViTAE-S">ViTAE-S</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+    <div class="row d-flex justify-content-center mt-30">
+      <div class="col-md-3">
+      <h3 title="Various training techniques we leveraged to benchmark their effects on model robustness, such as data augmentation, label smooth, adversarial training, etc. We will display robustness results for the chosen architectures trained with chosen training techniques.">Training Techniques</h3>
+      </div>
+      <div class="col-md-6">
+        <select id="choices-multiple-remove-button-weight" placeholder="Select upto 5 tags" multiple>
+          <optgroup label="Naive">
+            <option value="Naive">Naive</option>
+          </optgroup>
+          <optgroup label="Training Supervision">
+            <option value="KD">Knowledge Distillation</option>
+            <option value="Self-Supervision">Self-Supervision</option>
+          </optgroup>
+          <optgroup label="Weight Adjustment">
+            <option value="Weight-Average">Weight-Average</option>
+            <option value="Deploy">Weight Re-parameterization</option>
+          </optgroup>
+          <optgroup label="Regularization">
+            <option value="No-Label-Smoothing">No-Label-Smoothing</option>
+            <option value="Dropout">Dropout</option>
+          </optgroup>
+          <optgroup label="Training Data">
+            <option value="ImageNet21K-Pretrain">ImageNet21K-Pretrain</option>
+            <option value="AugMix">AugMix</option>
+            <option value="Mixup">Mixup</option>
+            <option value="Half-Adv-training">Half Adversarial Training</option>
+            <option value="Adv-training">Adversarial Training</option>
+          </optgroup>
+          <optgroup label="Optimizer">
+            <option value="AdamW">AdamW</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+    <div class="row d-flex justify-content-center mt-30">
+      <div class="col-md-3">
+      <h3 title="Diverse noises we used to comprehensively evaluate model robustness, including adversarial noises (FGSM, PGD, etc), natural noises (ImageNet-C, -O, etc) and our proposed system noises. For different noises we use different metrics, some of which with perturbation magnitudes after it. ">Noises</h3>
+      </div>
+      <div class="col-md-6">
+        <select id="choices-multiple-remove-button-noise" placeholder="Select upto 5 tags" multiple>
+          <optgroup label="Adversarial Noise" title="dsadsad">
+            <option value="ImageNet_S_decoder">ImageNet_S Decoder</option>
+            <option value="ImageNet_S_resize">ImageNet_S Resize</option>
+            <option value="ImageNet_S_nstd">ImageNet_S NStd.</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+  </div>
+  <br />
+  <div class="container">
+  <table id="data" class="table table-striped">
+  </table>
+  </div>
+
+<!-- footer start -->
+	<footer class="footer">
+		<div class="footer_top">
+			<div class="container">
+				<div class="row">
+					<div class="col-xl-3 col-md-6 col-lg-3">
+						<div class="footer_widget" style="margin-top:10%;">
+							<div class="footer_logo" style="align-items: center;margin-bottom: 0px;">
+								<!-- <a href="#"> -->
+									<img src="/static/img/logo_footer1-3.png" width="90%" alt="">
+								<!-- </a> -->
+							</div>
+							<p style="padding-left: 15%;font-size:large;">
+									RobustART. <iframe src="https://ghbtns.com/github-btn.html?user=DIG-Beihang&repo=RobustART&type=star&count=true&size=small" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
+							</p>
+						</div>
+					</div>
+					<div class="col-xl-2 col-md-6 col-lg-2">
+						<div class="footer_widget">
+							<h3 class="footer_title">
+									Ducuments
+							</h3>
+							<ul>
+								<li><a href="https://arxiv.org/pdf/2109.05211.pdf">Paper</a></li>
+								<li><a href="http://39.103.180.134:9998/">Method API</a></li>
+								<li><a href="https://github.com/DIG-Beihang/RobustART">Released codes</a></li>
+							</ul>
+
+						</div>
+					</div>
+					<div class="col-xl-2 col-md-6 col-lg-2">
+						<div class="footer_widget">
+							<h3 class="footer_title">
+									Related Links
+							</h3>
+							<ul>
+								<li><a href="http://www.buaa.edu.cn/">Beihang University</a></li>
+								<li><a href="https://www.sensetime.com/cn">SenseTime</a></li>
+								<li><a href="https://corporate.jd.com/home">JD.com</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-xl-2 col-md-6 col-lg-2">
+						<div class="footer_widget">
+							<h3 class="footer_title">
+									Address
+							</h3>
+							<ul>
+								<li><a href="#">Beijing, China</a></li>
+								<li><a href="#">Xueyuan Road, No.37 </a></li>
+								<li><a href="#">robustart.contact@gmail.com</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-xl-3 col-md-6 col-lg-2">
+						<table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
+							<tbody><tr>
+							<td width="100%" align="middle">
+							<p align="center" style="width: 80% ">
+								<script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=bUCDQLlUsq_Pa4uJplp4VWV8KXjHWKpKS75SMOHnTr0"></script>
+							</p></td>
+							</tr>
+							</tbody>
+							</table>
+				</div>
+			</div>
+				<!-- <div class="row">
+					<table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
+						<tbody><tr>
+						<td width="100%" align="middle">
+						<p align="center" style="width: 100% ">
+						<script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=qq8MT_oSoUYk02rXMCrx61IGe3LXvDIHSIgP2ou8k48"></script>
+						</p></td>
+						</tr>
+						</tbody>
+						</table>
+
+				</div> -->
+			</div>
+		</div>
+		<div class="copy-right_text">
+			<div class="container">
+				<div class="footer_border"></div>
+				<div class="row">
+					<div class="col-xl-12">
+						<p class="copy_right text-center">
+							<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+	Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | RobustART</a>
+	<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<!-- footer end  -->
+	<!-- link that opens popup -->
+
+	<!-- form itself end-->
+<!-- form itself end -->
+
+	<!-- JS here -->
+	<script src="https://upcdn.b0.upaiyun.com/libs/jquery/jquery-2.0.2.min.js"></script>
+	<script src="/static/js/vendor/modernizr-3.5.0.min.js"></script>
+<!--    <script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>-->
+	<script src="/static/js/popper.min.js"></script>
+	<script src="/static/js/bootstrap.min.js"></script>
+	<script src="/static/js/owl.carousel.min.js"></script>
+	<script src="/static/js/isotope.pkgd.min.js"></script>
+	<script src="/static/js/ajax-form.js"></script>
+	<script src="/static/js/waypoints.min.js"></script>
+	<script src="/static/js/jquery.counterup.min.js"></script>
+	<script src="/static/js/imagesloaded.pkgd.min.js"></script>
+	<script src="/static/js/scrollIt.js"></script>
+	<script src="/static/js/jquery.scrollUp.min.js"></script>
+	<script src="/static/js/wow.min.js"></script>
+	<script src="/static/js/jquery.slicknav.min.js"></script>
+	<script src="/static/js/jquery.magnific-popup.min.js"></script>
+	<script src="/static/js/plugins.js"></script>
+	<script src="/static/js/gijgo.min.js"></script>
+
+	<!--contact js-->
+	<script src="/static/js/contact.js"></script>
+	<script src="/static/js/jquery.ajaxchimp.min.js"></script>
+	<script src="/static/js/jquery.form.js"></script>
+	<script src="/static/js/jquery.validate.min.js"></script>
+	<script src="/static/js/mail-script.js"></script>
+
+	<script src="/static/js/main.js"></script>
+    <script>
+        $('#datepicker').datepicker({
+            iconsLibrary: 'fontawesome',
+            icons: {
+             rightIcon: '<span class="fa fa-caret-down"></span>'
+         }
+        });
+        $('#datepicker2').datepicker({
+            iconsLibrary: 'fontawesome',
+            icons: {
+             rightIcon: '<span class="fa fa-caret-down"></span>'
+         }
+
+        });
+    </script>
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.js"></script>
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.25/js/dataTables.bootstrap5.js"></script>
+    
+  <!-- <link rel="stylesheet" type="text/css" href="/static/css/jquery.minimalTips.css" />
+  <link rel="stylesheet" type="text/css" href="/static/css/htmleaf-demo.css"/> -->
+  <link rel="stylesheet" href="/static/css/tooltipify.min.css"></link>
+  <script type="text/javascript" src="/static/js/jquery-tooltipify.min.js"></script>
+	<!-- <script src="/static/js/jquery.minimalTips.js"></script> -->
+  <script>
+    $(document).ready(function () {
+      $(".container [title]").tooltipify();
+      var table = $('#data').DataTable({
+        scrollX: true,
+        retrieve: true,
+        pageLength: -1,  // 显示所有数据，不分页
+        lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]],  // 允许用户选择每页显示数量
+        ajax: {
+          url: '/api/data',
+          error: function(xhr, error, thrown) {
+            console.error('DataTables Ajax error:', error, thrown);
+            console.error('XHR:', xhr);
+          }
+        },
+        columns: [
+          {data: 'Architecture', title: 'Model Architecture'},
+          {data: 'Weight', title: 'Training Technique'},
+          {data: 'Params', title: 'Params(M)', orderable: false},
+          {data: 'Conv_Params', title: 'Conv Params(M)', orderable: false},
+          {data: 'Flops', title: 'Flops(G)'},
+          {data: 'Clean_Acc', title: 'Clean Acc'},
+          {data: 'ImageNet_S_nstd', title: 'ImageNet-S NStd.'},
+        ],
+      });
+    });
+  </script>
+
+    <script src="https://unpkg.com/choices.js/public/assets/scripts/choices.min.js"></script>
+    
+  <script>
+    $(document).ready(function(){
+      var multipleCancelButton = new Choices('#choices-multiple-remove-button-arch', {
+      removeItemButton: true,
+      maxItemCount:15,
+      searchResultLimit:5,
+      renderChoiceLimit:15
+      });
+    });
+  </script>
+  <script>
+    $(document).ready(function(){
+      var multipleCancelButton = new Choices('#choices-multiple-remove-button-weight', {
+      removeItemButton: true,
+      maxItemCount:15,
+      searchResultLimit:5,
+      renderChoiceLimit:15
+      });
+    });
+  </script>
+  <script>
+    $(document).ready(function(){
+      var multipleCancelButton = new Choices('#choices-multiple-remove-button-noise', {
+      removeItemButton: true,
+      maxItemCount:15,
+      searchResultLimit:5,
+      renderChoiceLimit:15
+      });
+    });
+  </script>
+  <script>
+    $(document).ready(function(){
+      var multipleCancelButton = new Choices('#choices-multiple-remove-button-test', {
+      removeItemButton: true,
+      maxItemCount:15,
+      searchResultLimit:5,
+      renderChoiceLimit:15 });
+    
+    });
+  </script>
+  <script type="text/javascript">
+    $('#choices-multiple-remove-button-noise').change(function () {
+      var arch_values = $('#choices-multiple-remove-button-arch').val();
+      var weight_values = $('#choices-multiple-remove-button-weight').val();
+      var noise_values = $('#choices-multiple-remove-button-noise').val();
+      var columns = [];
+      $.ajax({
+        url: '/api/select_data',
+        type: 'POST',
+        contentType: 'application/json;charset=utf-8',
+        data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
+        success: function (data) {
+          if(data['data'].length === 0){
+            alert('No data match the filter rules')
+          }
+          map_dict = {'Family': 'Family',
+                      'Architecture': 'Model Architecture',
+                      'Weight': 'Training Technique',
+                      'Params': 'Params(M)',
+                      'Conv_Params': 'Conv Params(M)',
+                      'Flops': 'Flops(G)',
+                      'Clean_Acc': 'Clean Acc',
+                      'FGSM_8': 'FGSM Adv (ε=8/255)',
+                      'FGSM_2': 'FGSM Adv (ε=2/255)',
+                      'FGSM_0_5': 'FGSM Adv (ε=0.5/255)',
+                      'PGDLi_8': 'PGD-Linf Adv (ε=8/255)',
+                      'PGDLi_2': 'PGD-Linf Adv (ε=2/255)',
+                      'PGDLi_0_5': 'PGD-Linf Adv (ε=0.5/255)',
+                      'AutoAttackLi_8': 'AutoAttack-Linf (ε=8/255)',
+                      'AutoAttackLi_2': 'AutoAttack-Linf (ε=2/255)',
+                      'AutoAttackLi_0_5': 'AutoAttack-Linf (ε=0.5/255)',
+                      'MIMLi_8': 'MIM-Linf Adv (ε=8/255)',
+                      'MIMLi_2': 'MIM-Linf Adv (ε=2/255)',
+                      'MIMLi_0_5': 'MIM-Linf Adv (ε=0.5/255)',
+                      'PGDL2_8': 'PGD-L2 Adv (ε=8.0)',
+                      'PGDL2_2': 'PGD-L2 Adv (ε=2.0)',
+                      'PGDL2_0_5': 'PGD-L2 Adv (ε=0.5)',
+                      'DDNL2_8': 'DDN-L2 Adv (ε=8.0)',
+                      'DDNL2_2': 'DDN-L2 Adv (ε=2.0)',
+                      'DDNL2_0_5': 'DDN-L2 Adv (ε=0.5)',
+                      'PGDL1_8': 'PGD-L1 Adv (ε=1600)',
+                      'PGDL1_2': 'PGD-L1 Adv (ε=400)',
+                      'PGDL1_0_5': 'PGD-L1 Adv (ε=100)',
+                      'ImageNet_A_acu': 'ImageNet-A Accuracy',
+                      'ImageNet_A_rms': 'ImageNet-A RMS Calib Error',
+                      'ImageNet_A_aupra': 'ImageNet-A AURRA',
+                      'ImageNet_O_fpr95': 'ImageNet-O FPR95',
+                      'ImageNet_O_auroc': 'ImageNet-O AUROC',
+                      'ImageNet_O_aupr': 'ImageNet-O AUPR',
+                      'ImageNet_P_nmfp': 'ImageNet-P NmFP',
+                      'ImageNet_C_mce': 'ImageNet-C 1-mCE',
+                      'ImageNet_S_resize_pbi': 'ImageNet-S Pillow/bilinear',
+                      'ImageNet_S_resize_pna': 'ImageNet-S Pillow/nearest',
+                      'ImageNet_S_resize_pbo': 'ImageNet-S Pillow/box',
+                      'ImageNet_S_resize_pha': 'ImageNet-S Pillow/hamming',
+                      'ImageNet_S_resize_pcu': 'ImageNet-S Pillow/cubic',
+                      'ImageNet_S_resize_pla': 'ImageNet-S Pillow/lanczos',
+                      'ImageNet_S_resize_one': 'ImageNet-S OpenCv/neares',
+                      'ImageNet_S_resize_obi': 'ImageNet-S OpenCv/bilinear',
+                      'ImageNet_S_resize_oar': 'ImageNet-S OpenCv/area',
+                      'ImageNet_S_resize_ocu': 'ImageNet-S OpenCv/cubic',
+                      'ImageNet_S_resize_ola': 'ImageNet-S OpenCv/lanczos',
+                      'ImageNet_S_decoder_p': 'ImageNet-S Pillow',
+                      'ImageNet_S_decoder_o': 'ImageNet-S OpenCv',
+                      'ImageNet_S_decoder_f': 'ImageNet-S FFmpeg',
+                      'ImageNet_S_nstd': 'ImageNet-S NStd'
+          }
+          column = data['columns'];
+          data = data['data'];
+          columnNames = Object.keys(data[0]);
+          ids = [0,0,0,0,0,0]
+          for (var i in columnNames) {
+              if (columnNames[i] === 'Architecture'){
+                ids[0] = i
+              }
+              else if(columnNames[i] === 'Weight'){
+                ids[1] = i
+              }
+              else if(columnNames[i] === 'Params'){
+                ids[2] = i
+              }
+              else if(columnNames[i] === 'Conv_Params'){
+                ids[3] = i
+              }
+              else if(columnNames[i] === 'Flops'){
+                ids[4] = i
+              }
+              else if(columnNames[i] === 'Clean_Acc'){
+                ids[5] = i
+              }
+          }
+          for (var i in ids) {
+            columns.push({data: columnNames[ids[i]], title: map_dict[columnNames[ids[i]]]})
+          }
+          for (var i in columnNames) {
+              if ($.inArray(columnNames[i],['Architecture', 'Weight', 'Params', 'Conv_Params', 'Flops', 'Clean_Acc'])<0){
+                  columns.push({data: columnNames[i], title: map_dict[columnNames[i]]})
+              }
+
+          }
+          $("#data").DataTable().destroy();
+          $("#data").empty();
+          $('#data').DataTable({
+            destroy: true,
+            data: data,
+            columns: columns,
+            scrollX: true,
+          });
+        }
+      });
+    });
+    $('#choices-multiple-remove-button-arch').change(function () {
+      var arch_values = $('#choices-multiple-remove-button-arch').val();
+      var weight_values = $('#choices-multiple-remove-button-weight').val();
+      var noise_values = $('#choices-multiple-remove-button-noise').val();
+      var columns = [];
+      $.ajax({
+        url: '/api/select_data',
+        type: 'POST',
+        contentType: 'application/json;charset=utf-8',
+        data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
+        success: function (data) {
+        if(data['data'].length === 0){
+            alert('No data match the filter rules')
+        }
+        map_dict = {'Family': 'Family',
+                      'Architecture': 'Model Architecture',
+                      'Weight': 'Training Technique',
+                      'Params': 'Params(M)',
+                      'Conv_Params': 'Conv Params(M)',
+                      'Flops': 'Flops(G)',
+                      'Clean_Acc': 'Clean Acc',
+                      'FGSM_8': 'FGSM Adv (ε=8/255)',
+                      'FGSM_2': 'FGSM Adv (ε=2/255)',
+                      'FGSM_0_5': 'FGSM Adv (ε=0.5/255)',
+                      'PGDLi_8': 'PGD-Linf Adv (ε=8/255)',
+                      'PGDLi_2': 'PGD-Linf Adv (ε=2/255)',
+                      'PGDLi_0_5': 'PGD-Linf Adv (ε=0.5/255)',
+                      'AutoAttackLi_8': 'AutoAttack-Linf (ε=8/255)',
+                      'AutoAttackLi_2': 'AutoAttack-Linf (ε=2/255)',
+                      'AutoAttackLi_0_5': 'AutoAttack-Linf (ε=0.5/255)',
+                      'MIMLi_8': 'MIM-Linf Adv (ε=8/255)',
+                      'MIMLi_2': 'MIM-Linf Adv (ε=2/255)',
+                      'MIMLi_0_5': 'MIM-Linf Adv (ε=0.5/255)',
+                      'PGDL2_8': 'PGD-L2 Adv (ε=8.0)',
+                      'PGDL2_2': 'PGD-L2 Adv (ε=2.0)',
+                      'PGDL2_0_5': 'PGD-L2 Adv (ε=0.5)',
+                      'DDNL2_8': 'DDN-L2 Adv (ε=8.0)',
+                      'DDNL2_2': 'DDN-L2 Adv (ε=2.0)',
+                      'DDNL2_0_5': 'DDN-L2 Adv (ε=0.5)',
+                      'PGDL1_8': 'PGD-L1 Adv (ε=1600)',
+                      'PGDL1_2': 'PGD-L1 Adv (ε=400)',
+                      'PGDL1_0_5': 'PGD-L1 Adv (ε=100)',
+                      'ImageNet_A_acu': 'ImageNet-A Accuracy',
+                      'ImageNet_A_rms': 'ImageNet-A RMS Calib Error',
+                      'ImageNet_A_aupra': 'ImageNet-A AURRA',
+                      'ImageNet_O_fpr95': 'ImageNet-O FPR95',
+                      'ImageNet_O_auroc': 'ImageNet-O AUROC',
+                      'ImageNet_O_aupr': 'ImageNet-O AUPR',
+                      'ImageNet_P_nmfp': 'ImageNet-P NmFP',
+                      'ImageNet_C_mce': 'ImageNet-C 1-mCE',
+                      'ImageNet_S_resize_pbi': 'ImageNet-S Pillow/bilinear',
+                      'ImageNet_S_resize_pna': 'ImageNet-S Pillow/nearest',
+                      'ImageNet_S_resize_pbo': 'ImageNet-S Pillow/box',
+                      'ImageNet_S_resize_pha': 'ImageNet-S Pillow/hamming',
+                      'ImageNet_S_resize_pcu': 'ImageNet-S Pillow/cubic',
+                      'ImageNet_S_resize_pla': 'ImageNet-S Pillow/lanczos',
+                      'ImageNet_S_resize_one': 'ImageNet-S OpenCv/neares',
+                      'ImageNet_S_resize_obi': 'ImageNet-S OpenCv/bilinear',
+                      'ImageNet_S_resize_oar': 'ImageNet-S OpenCv/area',
+                      'ImageNet_S_resize_ocu': 'ImageNet-S OpenCv/cubic',
+                      'ImageNet_S_resize_ola': 'ImageNet-S OpenCv/lanczos',
+                      'ImageNet_S_decoder_p': 'ImageNet-S Pillow',
+                      'ImageNet_S_decoder_o': 'ImageNet-S OpenCv',
+                      'ImageNet_S_decoder_f': 'ImageNet-S FFmpeg',
+                      'ImageNet_S_nstd': 'ImageNet-S NStd'
+          }
+          column = data['columns'];
+          data = data['data'];
+          columnNames = Object.keys(data[0]);
+          ids = [0,0,0,0,0,0]
+          for (var i in columnNames) {
+              if (columnNames[i] === 'Architecture'){
+                ids[0] = i
+              }
+              else if(columnNames[i] === 'Weight'){
+                ids[1] = i
+              }
+              else if(columnNames[i] === 'Params'){
+                ids[2] = i
+              }
+              else if(columnNames[i] === 'Conv_Params'){
+                ids[3] = i
+              }
+              else if(columnNames[i] === 'Flops'){
+                ids[4] = i
+              }
+              else if(columnNames[i] === 'Clean_Acc'){
+                ids[5] = i
+              }
+          }
+          for (var i in ids) {
+            columns.push({data: columnNames[ids[i]], title: map_dict[columnNames[ids[i]]]})
+          }
+          for (var i in columnNames) {
+              if ($.inArray(columnNames[i],['Architecture', 'Weight', 'Params', 'Conv_Params', 'Flops', 'Clean_Acc'])<0){
+                  columns.push({data: columnNames[i], title: map_dict[columnNames[i]]})
+              }
+
+          }
+          $("#data").DataTable().destroy();
+          $("#data").empty();
+          $('#data').DataTable({
+            destroy: true,
+            data: data,
+            columns: columns,
+            scrollX: true,
+          });
+        }
+      });
+    });
+    $('#choices-multiple-remove-button-weight').change(function () {
+      var arch_values = $('#choices-multiple-remove-button-arch').val();
+      var weight_values = $('#choices-multiple-remove-button-weight').val();
+      var noise_values = $('#choices-multiple-remove-button-noise').val();
+      var columns = [];
+      $.ajax({
+        url: '/api/select_data',
+        type: 'POST',
+        contentType: 'application/json;charset=utf-8',
+        data: JSON.stringify({"arch": arch_values, "weight": weight_values, "noise": noise_values}),
+        success: function (data) {
+        if(data['data'].length === 0){
+            alert('No data match the filter rules')
+        }
+        map_dict = {'Family': 'Family',
+                      'Architecture': 'Model Architecture',
+                      'Weight': 'Training Technique',
+                      'Params': 'Params(M)',
+                      'Conv_Params': 'Conv Params(M)',
+                      'Flops': 'Flops(G)',
+                      'Clean_Acc': 'Clean Acc',
+                      'FGSM_8': 'FGSM Adv (ε=8/255)',
+                      'FGSM_2': 'FGSM Adv (ε=2/255)',
+                      'FGSM_0_5': 'FGSM Adv (ε=0.5/255)',
+                      'PGDLi_8': 'PGD-Linf Adv (ε=8/255)',
+                      'PGDLi_2': 'PGD-Linf Adv (ε=2/255)',
+                      'PGDLi_0_5': 'PGD-Linf Adv (ε=0.5/255)',
+                      'AutoAttackLi_8': 'AutoAttack-Linf (ε=8/255)',
+                      'AutoAttackLi_2': 'AutoAttack-Linf (ε=2/255)',
+                      'AutoAttackLi_0_5': 'AutoAttack-Linf (ε=0.5/255)',
+                      'MIMLi_8': 'MIM-Linf Adv (ε=8/255)',
+                      'MIMLi_2': 'MIM-Linf Adv (ε=2/255)',
+                      'MIMLi_0_5': 'MIM-Linf Adv (ε=0.5/255)',
+                      'PGDL2_8': 'PGD-L2 Adv (ε=8.0)',
+                      'PGDL2_2': 'PGD-L2 Adv (ε=2.0)',
+                      'PGDL2_0_5': 'PGD-L2 Adv (ε=0.5)',
+                      'DDNL2_8': 'DDN-L2 Adv (ε=8.0)',
+                      'DDNL2_2': 'DDN-L2 Adv (ε=2.0)',
+                      'DDNL2_0_5': 'DDN-L2 Adv (ε=0.5)',
+                      'PGDL1_8': 'PGD-L1 Adv (ε=1600)',
+                      'PGDL1_2': 'PGD-L1 Adv (ε=400)',
+                      'PGDL1_0_5': 'PGD-L1 Adv (ε=100)',
+                      'ImageNet_A_acu': 'ImageNet-A Accuracy',
+                      'ImageNet_A_rms': 'ImageNet-A RMS Calib Error',
+                      'ImageNet_A_aupra': 'ImageNet-A AURRA',
+                      'ImageNet_O_fpr95': 'ImageNet-O FPR95',
+                      'ImageNet_O_auroc': 'ImageNet-O AUROC',
+                      'ImageNet_O_aupr': 'ImageNet-O AUPR',
+                      'ImageNet_P_nmfp': 'ImageNet-P NmFP',
+                      'ImageNet_C_mce': 'ImageNet-C 1-mCE',
+                      'ImageNet_S_resize_pbi': 'ImageNet-S Pillow/bilinear',
+                      'ImageNet_S_resize_pna': 'ImageNet-S Pillow/nearest',
+                      'ImageNet_S_resize_pbo': 'ImageNet-S Pillow/box',
+                      'ImageNet_S_resize_pha': 'ImageNet-S Pillow/hamming',
+                      'ImageNet_S_resize_pcu': 'ImageNet-S Pillow/cubic',
+                      'ImageNet_S_resize_pla': 'ImageNet-S Pillow/lanczos',
+                      'ImageNet_S_resize_one': 'ImageNet-S OpenCv/neares',
+                      'ImageNet_S_resize_obi': 'ImageNet-S OpenCv/bilinear',
+                      'ImageNet_S_resize_oar': 'ImageNet-S OpenCv/area',
+                      'ImageNet_S_resize_ocu': 'ImageNet-S OpenCv/cubic',
+                      'ImageNet_S_resize_ola': 'ImageNet-S OpenCv/lanczos',
+                      'ImageNet_S_decoder_p': 'ImageNet-S Pillow',
+                      'ImageNet_S_decoder_o': 'ImageNet-S OpenCv',
+                      'ImageNet_S_decoder_f': 'ImageNet-S FFmpeg',
+                      'ImageNet_S_nstd': 'ImageNet-S NStd'
+          }
+          column = data['columns'];
+          data = data['data'];
+          columnNames = Object.keys(data[0]);
+          ids = [0,0,0,0,0,0]
+          for (var i in columnNames) {
+              if (columnNames[i] === 'Architecture'){
+                ids[0] = i
+              }
+              else if(columnNames[i] === 'Weight'){
+                ids[1] = i
+              }
+              else if(columnNames[i] === 'Params'){
+                ids[2] = i
+              }
+              else if(columnNames[i] === 'Conv_Params'){
+                ids[3] = i
+              }
+              else if(columnNames[i] === 'Flops'){
+                ids[4] = i
+              }
+              else if(columnNames[i] === 'Clean_Acc'){
+                ids[5] = i
+              }
+          }
+          for (var i in ids) {
+            columns.push({data: columnNames[ids[i]], title: map_dict[columnNames[ids[i]]]})
+          }
+          for (var i in columnNames) {
+              if ($.inArray(columnNames[i],['Architecture', 'Weight', 'Params','Conv_Params', 'Flops', 'Clean_Acc'])<0){
+                  columns.push({data: columnNames[i], title: map_dict[columnNames[i]]})
+              }
+
+          }
+          $("#data").DataTable().destroy();
+          $("#data").empty();
+          $('#data').DataTable({
+            destroy: true,
+            data: data,
+            columns: columns,
+            scrollX: true,
+          });
+        }
+      });
+    });
+  </script>
+
+    <script src="/static/js/data-loader.js"></script>
+    <script src="/static/js/api-patch.js"></script>
+</body>
+</html>

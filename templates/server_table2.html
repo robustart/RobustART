@@ -82,6 +82,15 @@
             <option value="MobileNetV2-x1.4">MobileNet-V2-x1.4</option>
           </optgroup>
           -->
+          <optgroup label="Swin-Transformer">
+            <option value="Swin-Transformer-Ti">Swin-Transformer-Ti</option>
+            <option value="Swin-Transformer-S">Swin-Transformer-S</option>
+            <option value="Swin-Transformer-B">Swin-Transformer-B</option>
+          </optgroup>
+          <optgroup label="ViTAE">
+            <option value="ViTAE-Ti">ViTAE-Ti</option>
+            <option value="ViTAE-S">ViTAE-S</option>
+          </optgroup>
         </select>
       </div>
     </div>
@@ -94,23 +103,27 @@
           <optgroup label="Naive">
             <option value="Naive">Naive</option>
           </optgroup>
-          <optgroup label="Training Data">
-            <option value="ImageNet21K-Pretrain">ImageNet21K-Pretrain</option>
-            <option value="AugMix">AugMix</option>
-            <option value="Mixup">Mixup</option>
-          </optgroup>
-          <optgroup label="Weight Adjustment">
-            <option value="No-EMA">No-EMA</option>
-            <option value="No-Label-Smoothing">No-Label-Smoothing</option>
-            <option value="Dropout">Dropout</option>
-            <option value="AdamW">AdamW</option>
-          </optgroup>
           <optgroup label="Training Supervision">
             <option value="KD">Knowledge Distillation</option>
             <option value="Self-Supervision">Self-Supervision</option>
           </optgroup>
-          <optgroup label="Adversarial Training">
+          <optgroup label="Weight Adjustment">
+            <option value="Weight-Average">Weight-Average</option>
+            <option value="Deploy">Weight Re-parameterization</option>
+          </optgroup>
+          <optgroup label="Regularization">
+            <option value="No-Label-Smoothing">No-Label-Smoothing</option>
+            <option value="Dropout">Dropout</option>
+          </optgroup>
+          <optgroup label="Training Data">
+            <option value="ImageNet21K-Pretrain">ImageNet21K-Pretrain</option>
+            <option value="AugMix">AugMix</option>
+            <option value="Mixup">Mixup</option>
+            <option value="Half-Adv-training">Half Adversarial Training</option>
             <option value="Adv-training">Adversarial Training</option>
+          </optgroup>
+          <optgroup label="Optimizer">
+            <option value="AdamW">AdamW</option>
           </optgroup>
         </select>
       </div>
@@ -149,7 +162,15 @@
       var table = $('#data').DataTable({
         scrollX: true,
         retrieve: true,
-        ajax: '/api/data',
+        pageLength: -1,  // 显示所有数据，不分页
+        lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]],  // 允许用户选择每页显示数量
+        ajax: {
+          url: '/api/data',
+          error: function(xhr, error, thrown) {
+            console.error('DataTables Ajax error:', error, thrown);
+            console.error('XHR:', xhr);
+          }
+        },
         columns: [
           {data: 'Architecture', title: 'Model Architecture'},
           {data: 'Weight', title: 'Training Technique'},
@@ -173,7 +194,6 @@
       searchResultLimit:5,
       renderChoiceLimit:15
       });
-    
     });
   </script>
   <script>
@@ -184,7 +204,6 @@
       searchResultLimit:5,
       renderChoiceLimit:15
       });
-    
     });
   </script>
   <script>
@@ -195,7 +214,6 @@
       searchResultLimit:5,
       renderChoiceLimit:15
       });
-    
     });
   </script>
   <script>

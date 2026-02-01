@@ -1,0 +1,21 @@
+RobustART.noise.add\_noise package
+==================================
+
+Submodules
+----------
+
+RobustART.noise.add\_noise.add\_noise module
+--------------------------------------------
+
+.. automodule:: RobustART.noise.add_noise.add_noise
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Module contents
+---------------
+
+.. automodule:: RobustART.noise.add_noise
+   :members:
+   :undoc-members:
+   :show-inheritance:

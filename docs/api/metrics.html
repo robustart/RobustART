@@ -1,0 +1,601 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>RobustART.metrics package &mdash; RobustART 0.1 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="..//static/_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="..//static/_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="..//static/_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="..//static/_static/css/theme.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="..//static/_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="..//static/_static/documentation_options.js"></script>
+        <script data-url_root="./" id="documentation_options" src="..//static/_static/documentation_options.js"></script>
+        <script src="..//static/_static/jquery.js"></script>
+        <script src="..//static/_static/underscore.js"></script>
+        <script src="..//static/_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="..//static/_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="/api/genindex" />
+    <link rel="search" title="Search" href="/api/search" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+          <a href="/" class="icon icon-home"> RobustART
+          
+
+          
+          </a>
+
+          
+            
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="/api/search" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <!-- Local TOC -->
+              <div class="local-toc"><ul>
+<li><a class="reference internal" href="#">RobustART.metrics package</a><ul>
+<li><a class="reference internal" href="#submodules">Submodules</a></li>
+<li><a class="reference internal" href="#module-RobustART.metrics.base_evaluator">RobustART.metrics.base_evaluator module</a></li>
+<li><a class="reference internal" href="#module-RobustART.metrics.calibration_tools">RobustART.metrics.calibration_tools module</a></li>
+<li><a class="reference internal" href="#module-RobustART.metrics.imageneta_evaluator">RobustART.metrics.imageneta_evaluator module</a></li>
+<li><a class="reference internal" href="#module-RobustART.metrics.imagenetc_evaluator">RobustART.metrics.imagenetc_evaluator module</a></li>
+<li><a class="reference internal" href="#module-RobustART.metrics.imageneto_evaluator">RobustART.metrics.imageneto_evaluator module</a></li>
+<li><a class="reference internal" href="#module-RobustART.metrics.imagenetp_evaluator">RobustART.metrics.imagenetp_evaluator module</a></li>
+<li><a class="reference internal" href="#module-RobustART.metrics.imagenets_evaluator">RobustART.metrics.imagenets_evaluator module</a></li>
+<li><a class="reference internal" href="#module-RobustART.metrics">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</div>
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="/api">robustART</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="/api" class="icon icon-home"></a> &raquo;</li>
+        
+      <li>RobustART.metrics package</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="_sources/RobustART.metrics.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="robustart-metrics-package">
+<h1>RobustART.metrics package<a class="headerlink" href="#robustart-metrics-package" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Permalink to this headline">¶</a></h2>
+</div>
+<div class="section" id="module-RobustART.metrics.base_evaluator">
+<span id="robustart-metrics-base-evaluator-module"></span><h2>RobustART.metrics.base_evaluator module<a class="headerlink" href="#module-RobustART.metrics.base_evaluator" title="Permalink to this headline">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="RobustART.metrics.base_evaluator.Evaluator">
+<em class="property"><span class="pre">class</span> </em><span class="sig-prename descclassname"><span class="pre">RobustART.metrics.base_evaluator.</span></span><span class="sig-name descname"><span class="pre">Evaluator</span></span><a class="headerlink" href="#RobustART.metrics.base_evaluator.Evaluator" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Base class for a evaluator</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.base_evaluator.Evaluator.add_subparser">
+<em class="property"><span class="pre">static</span> </em><span class="sig-name descname"><span class="pre">add_subparser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subparsers</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.base_evaluator.Evaluator.add_subparser" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.base_evaluator.Evaluator.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">res_file</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.base_evaluator.Evaluator.eval" title="Permalink to this definition">¶</a></dt>
+<dd><p>This should return a dict with keys of metric names,
+values of metric values.</p>
+<dl class="simple">
+<dt>Arguments:</dt><dd><p>res_file (str): file that holds classification results</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.base_evaluator.Evaluator.from_args">
+<em class="property"><span class="pre">static</span> </em><span class="sig-name descname"><span class="pre">from_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.base_evaluator.Evaluator.from_args" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="RobustART.metrics.base_evaluator.Metric">
+<em class="property"><span class="pre">class</span> </em><span class="sig-prename descclassname"><span class="pre">RobustART.metrics.base_evaluator.</span></span><span class="sig-name descname"><span class="pre">Metric</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metric_dict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.base_evaluator.Metric" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>“Base class for a metric</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.base_evaluator.Metric.set_cmp_key">
+<span class="sig-name descname"><span class="pre">set_cmp_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.base_evaluator.Metric.set_cmp_key" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.base_evaluator.Metric.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">up_dict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.base_evaluator.Metric.update" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="section" id="module-RobustART.metrics.calibration_tools">
+<span id="robustart-metrics-calibration-tools-module"></span><h2>RobustART.metrics.calibration_tools module<a class="headerlink" href="#module-RobustART.metrics.calibration_tools" title="Permalink to this headline">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.metrics.calibration_tools.aurra">
+<span class="sig-prename descclassname"><span class="pre">RobustART.metrics.calibration_tools.</span></span><span class="sig-name descname"><span class="pre">aurra</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">confidence</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">correct</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.calibration_tools.aurra" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.metrics.calibration_tools.calib_err">
+<span class="sig-prename descclassname"><span class="pre">RobustART.metrics.calibration_tools.</span></span><span class="sig-name descname"><span class="pre">calib_err</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">confidence</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">correct</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'2'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.calibration_tools.calib_err" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.metrics.calibration_tools.fpr_and_fdr_at_recall">
+<span class="sig-prename descclassname"><span class="pre">RobustART.metrics.calibration_tools.</span></span><span class="sig-name descname"><span class="pre">fpr_and_fdr_at_recall</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y_true</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_score</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recall_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.calibration_tools.fpr_and_fdr_at_recall" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.metrics.calibration_tools.get_and_print_results">
+<span class="sig-prename descclassname"><span class="pre">RobustART.metrics.calibration_tools.</span></span><span class="sig-name descname"><span class="pre">get_and_print_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_score</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_score</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_to_avg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.calibration_tools.get_and_print_results" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.metrics.calibration_tools.get_measures">
+<span class="sig-prename descclassname"><span class="pre">RobustART.metrics.calibration_tools.</span></span><span class="sig-name descname"><span class="pre">get_measures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_neg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recall_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.95</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.calibration_tools.get_measures" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.metrics.calibration_tools.print_measures">
+<span class="sig-prename descclassname"><span class="pre">RobustART.metrics.calibration_tools.</span></span><span class="sig-name descname"><span class="pre">print_measures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aurra_metric</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mad</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sf1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Baseline'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.calibration_tools.print_measures" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.metrics.calibration_tools.print_measures_old">
+<span class="sig-prename descclassname"><span class="pre">RobustART.metrics.calibration_tools.</span></span><span class="sig-name descname"><span class="pre">print_measures_old</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">auroc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aupr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fpr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Ours'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recall_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.95</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.calibration_tools.print_measures_old" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.metrics.calibration_tools.print_measures_with_std">
+<span class="sig-prename descclassname"><span class="pre">RobustART.metrics.calibration_tools.</span></span><span class="sig-name descname"><span class="pre">print_measures_with_std</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aurocs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auprs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fprs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Ours'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recall_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.95</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.calibration_tools.print_measures_with_std" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.metrics.calibration_tools.show_calibration_results">
+<span class="sig-prename descclassname"><span class="pre">RobustART.metrics.calibration_tools.</span></span><span class="sig-name descname"><span class="pre">show_calibration_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">confidence</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">correct</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Baseline'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.calibration_tools.show_calibration_results" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.metrics.calibration_tools.soft_f1">
+<span class="sig-prename descclassname"><span class="pre">RobustART.metrics.calibration_tools.</span></span><span class="sig-name descname"><span class="pre">soft_f1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">confidence</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">correct</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.calibration_tools.soft_f1" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.metrics.calibration_tools.stable_cumsum">
+<span class="sig-prename descclassname"><span class="pre">RobustART.metrics.calibration_tools.</span></span><span class="sig-name descname"><span class="pre">stable_cumsum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rtol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.calibration_tools.stable_cumsum" title="Permalink to this definition">¶</a></dt>
+<dd><p>Use high precision for cumsum and check that final value matches sum
+Parameters
+———-
+arr : array-like</p>
+<blockquote>
+<div><p>To be cumulatively summed as flat</p>
+</div></blockquote>
+<dl class="simple">
+<dt>rtol<span class="classifier">float</span></dt><dd><p>Relative tolerance, see <code class="docutils literal notranslate"><span class="pre">np.allclose</span></code></p>
+</dd>
+<dt>atol<span class="classifier">float</span></dt><dd><p>Absolute tolerance, see <code class="docutils literal notranslate"><span class="pre">np.allclose</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="RobustART.metrics.calibration_tools.tune_temp">
+<span class="sig-prename descclassname"><span class="pre">RobustART.metrics.calibration_tools.</span></span><span class="sig-name descname"><span class="pre">tune_temp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">logits</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">binary_search</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.calibration_tools.tune_temp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="section" id="module-RobustART.metrics.imageneta_evaluator">
+<span id="robustart-metrics-imageneta-evaluator-module"></span><h2>RobustART.metrics.imageneta_evaluator module<a class="headerlink" href="#module-RobustART.metrics.imageneta_evaluator" title="Permalink to this headline">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="RobustART.metrics.imageneta_evaluator.ImageNetAEvaluator">
+<em class="property"><span class="pre">class</span> </em><span class="sig-prename descclassname"><span class="pre">RobustART.metrics.imageneta_evaluator.</span></span><span class="sig-name descname"><span class="pre">ImageNetAEvaluator</span></span><a class="headerlink" href="#RobustART.metrics.imageneta_evaluator.ImageNetAEvaluator" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#RobustART.metrics.base_evaluator.Evaluator" title="RobustART.metrics.base_evaluator.Evaluator"><code class="xref py py-class docutils literal notranslate"><span class="pre">RobustART.metrics.base_evaluator.Evaluator</span></code></a></p>
+<p>A class for eval imagenet-a</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imageneta_evaluator.ImageNetAEvaluator.add_subparser">
+<em class="property"><span class="pre">static</span> </em><span class="sig-name descname"><span class="pre">add_subparser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subparsers</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imageneta_evaluator.ImageNetAEvaluator.add_subparser" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imageneta_evaluator.ImageNetAEvaluator.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imageneta_evaluator.ImageNetAEvaluator.clear" title="Permalink to this definition">¶</a></dt>
+<dd><p>Clear the result. You Should use it every time when you change another model but using the same evaluator</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imageneta_evaluator.ImageNetAEvaluator.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">res_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">perturbation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imageneta_evaluator.ImageNetAEvaluator.eval" title="Permalink to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>res_file</strong> – result file that store the result</p></li>
+<li><p><strong>perturbation</strong> – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>the dict of imagenet-a result</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imageneta_evaluator.ImageNetAEvaluator.from_args">
+<em class="property"><span class="pre">classmethod</span> </em><span class="sig-name descname"><span class="pre">from_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imageneta_evaluator.ImageNetAEvaluator.from_args" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imageneta_evaluator.ImageNetAEvaluator.get_mean">
+<span class="sig-name descname"><span class="pre">get_mean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imageneta_evaluator.ImageNetAEvaluator.get_mean" title="Permalink to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>The mean value of the metirc</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imageneta_evaluator.ImageNetAEvaluator.load_res">
+<span class="sig-name descname"><span class="pre">load_res</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">res_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imageneta_evaluator.ImageNetAEvaluator.load_res" title="Permalink to this definition">¶</a></dt>
+<dd><p>Load results from file.</p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="section" id="module-RobustART.metrics.imagenetc_evaluator">
+<span id="robustart-metrics-imagenetc-evaluator-module"></span><h2>RobustART.metrics.imagenetc_evaluator module<a class="headerlink" href="#module-RobustART.metrics.imagenetc_evaluator" title="Permalink to this headline">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenetc_evaluator.ClsMetric">
+<em class="property"><span class="pre">class</span> </em><span class="sig-prename descclassname"><span class="pre">RobustART.metrics.imagenetc_evaluator.</span></span><span class="sig-name descname"><span class="pre">ClsMetric</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metric_dict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenetc_evaluator.ClsMetric" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#RobustART.metrics.base_evaluator.Metric" title="RobustART.metrics.base_evaluator.Metric"><code class="xref py py-class docutils literal notranslate"><span class="pre">RobustART.metrics.base_evaluator.Metric</span></code></a></p>
+<p>Metric for imagenet-c</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenetc_evaluator.ClsMetric.set_cmp_key">
+<span class="sig-name descname"><span class="pre">set_cmp_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenetc_evaluator.ClsMetric.set_cmp_key" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenetc_evaluator.ImageNetCEvaluator">
+<em class="property"><span class="pre">class</span> </em><span class="sig-prename descclassname"><span class="pre">RobustART.metrics.imagenetc_evaluator.</span></span><span class="sig-name descname"><span class="pre">ImageNetCEvaluator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">topk</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[1,</span> <span class="pre">5]</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenetc_evaluator.ImageNetCEvaluator" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#RobustART.metrics.base_evaluator.Evaluator" title="RobustART.metrics.base_evaluator.Evaluator"><code class="xref py py-class docutils literal notranslate"><span class="pre">RobustART.metrics.base_evaluator.Evaluator</span></code></a></p>
+<p>Evaluator for imagenet-c</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenetc_evaluator.ImageNetCEvaluator.add_subparser">
+<em class="property"><span class="pre">static</span> </em><span class="sig-name descname"><span class="pre">add_subparser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subparsers</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenetc_evaluator.ImageNetCEvaluator.add_subparser" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenetc_evaluator.ImageNetCEvaluator.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">res_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenetc_evaluator.ImageNetCEvaluator.eval" title="Permalink to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>res_file</strong> – File that store the result</p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Imagenet-c metric for one model</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenetc_evaluator.ImageNetCEvaluator.from_args">
+<em class="property"><span class="pre">classmethod</span> </em><span class="sig-name descname"><span class="pre">from_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenetc_evaluator.ImageNetCEvaluator.from_args" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenetc_evaluator.ImageNetCEvaluator.load_res">
+<span class="sig-name descname"><span class="pre">load_res</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">res_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenetc_evaluator.ImageNetCEvaluator.load_res" title="Permalink to this definition">¶</a></dt>
+<dd><p>Load results from file.</p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="section" id="module-RobustART.metrics.imageneto_evaluator">
+<span id="robustart-metrics-imageneto-evaluator-module"></span><h2>RobustART.metrics.imageneto_evaluator module<a class="headerlink" href="#module-RobustART.metrics.imageneto_evaluator" title="Permalink to this headline">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="RobustART.metrics.imageneto_evaluator.ImageNetOEvaluator">
+<em class="property"><span class="pre">class</span> </em><span class="sig-prename descclassname"><span class="pre">RobustART.metrics.imageneto_evaluator.</span></span><span class="sig-name descname"><span class="pre">ImageNetOEvaluator</span></span><a class="headerlink" href="#RobustART.metrics.imageneto_evaluator.ImageNetOEvaluator" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#RobustART.metrics.base_evaluator.Evaluator" title="RobustART.metrics.base_evaluator.Evaluator"><code class="xref py py-class docutils literal notranslate"><span class="pre">RobustART.metrics.base_evaluator.Evaluator</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imageneto_evaluator.ImageNetOEvaluator.add_subparser">
+<em class="property"><span class="pre">static</span> </em><span class="sig-name descname"><span class="pre">add_subparser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subparsers</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imageneto_evaluator.ImageNetOEvaluator.add_subparser" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imageneto_evaluator.ImageNetOEvaluator.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imageneto_evaluator.ImageNetOEvaluator.clear" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imageneto_evaluator.ImageNetOEvaluator.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">res_file_in</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">res_file_out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imageneto_evaluator.ImageNetOEvaluator.eval" title="Permalink to this definition">¶</a></dt>
+<dd><p>This should return a dict with keys of metric names,
+values of metric values.</p>
+<dl class="simple">
+<dt>Arguments:</dt><dd><p>res_file (str): file that holds classification results</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imageneto_evaluator.ImageNetOEvaluator.from_args">
+<em class="property"><span class="pre">classmethod</span> </em><span class="sig-name descname"><span class="pre">from_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imageneto_evaluator.ImageNetOEvaluator.from_args" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imageneto_evaluator.ImageNetOEvaluator.get_mean">
+<span class="sig-name descname"><span class="pre">get_mean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imageneto_evaluator.ImageNetOEvaluator.get_mean" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imageneto_evaluator.ImageNetOEvaluator.load_res">
+<span class="sig-name descname"><span class="pre">load_res</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">res_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imageneto_evaluator.ImageNetOEvaluator.load_res" title="Permalink to this definition">¶</a></dt>
+<dd><p>Load results from file.</p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="section" id="module-RobustART.metrics.imagenetp_evaluator">
+<span id="robustart-metrics-imagenetp-evaluator-module"></span><h2>RobustART.metrics.imagenetp_evaluator module<a class="headerlink" href="#module-RobustART.metrics.imagenetp_evaluator" title="Permalink to this headline">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenetp_evaluator.ImageNetPEvaluator">
+<em class="property"><span class="pre">class</span> </em><span class="sig-prename descclassname"><span class="pre">RobustART.metrics.imagenetp_evaluator.</span></span><span class="sig-name descname"><span class="pre">ImageNetPEvaluator</span></span><a class="headerlink" href="#RobustART.metrics.imagenetp_evaluator.ImageNetPEvaluator" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#RobustART.metrics.base_evaluator.Evaluator" title="RobustART.metrics.base_evaluator.Evaluator"><code class="xref py py-class docutils literal notranslate"><span class="pre">RobustART.metrics.base_evaluator.Evaluator</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenetp_evaluator.ImageNetPEvaluator.add_subparser">
+<em class="property"><span class="pre">static</span> </em><span class="sig-name descname"><span class="pre">add_subparser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subparsers</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenetp_evaluator.ImageNetPEvaluator.add_subparser" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenetp_evaluator.ImageNetPEvaluator.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenetp_evaluator.ImageNetPEvaluator.clear" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenetp_evaluator.ImageNetPEvaluator.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">res_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">perturbation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenetp_evaluator.ImageNetPEvaluator.eval" title="Permalink to this definition">¶</a></dt>
+<dd><p>This should return a dict with keys of metric names,
+values of metric values.</p>
+<dl class="simple">
+<dt>Arguments:</dt><dd><p>res_file (str): file that holds classification results</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenetp_evaluator.ImageNetPEvaluator.from_args">
+<em class="property"><span class="pre">classmethod</span> </em><span class="sig-name descname"><span class="pre">from_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenetp_evaluator.ImageNetPEvaluator.from_args" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenetp_evaluator.ImageNetPEvaluator.get_mean">
+<span class="sig-name descname"><span class="pre">get_mean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenetp_evaluator.ImageNetPEvaluator.get_mean" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenetp_evaluator.ImageNetPEvaluator.load_res">
+<span class="sig-name descname"><span class="pre">load_res</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">res_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenetp_evaluator.ImageNetPEvaluator.load_res" title="Permalink to this definition">¶</a></dt>
+<dd><p>Load results from file.</p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="section" id="module-RobustART.metrics.imagenets_evaluator">
+<span id="robustart-metrics-imagenets-evaluator-module"></span><h2>RobustART.metrics.imagenets_evaluator module<a class="headerlink" href="#module-RobustART.metrics.imagenets_evaluator" title="Permalink to this headline">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator">
+<em class="property"><span class="pre">class</span> </em><span class="sig-prename descclassname"><span class="pre">RobustART.metrics.imagenets_evaluator.</span></span><span class="sig-name descname"><span class="pre">ImageNetSEvaluator</span></span><a class="headerlink" href="#RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#RobustART.metrics.base_evaluator.Evaluator" title="RobustART.metrics.base_evaluator.Evaluator"><code class="xref py py-class docutils literal notranslate"><span class="pre">RobustART.metrics.base_evaluator.Evaluator</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator.add_subparser">
+<em class="property"><span class="pre">static</span> </em><span class="sig-name descname"><span class="pre">add_subparser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subparsers</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator.add_subparser" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator.clear" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">res_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decoder_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pil'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resize_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pil-bilinear'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator.eval" title="Permalink to this definition">¶</a></dt>
+<dd><p>This should return a dict with keys of metric names,
+values of metric values.</p>
+<dl class="simple">
+<dt>Arguments:</dt><dd><p>res_file (str): file that holds classification results</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator.from_args">
+<em class="property"><span class="pre">classmethod</span> </em><span class="sig-name descname"><span class="pre">from_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator.from_args" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator.get_mean">
+<span class="sig-name descname"><span class="pre">get_mean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator.get_mean" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator.get_std">
+<span class="sig-name descname"><span class="pre">get_std</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator.get_std" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator.load_res">
+<span class="sig-name descname"><span class="pre">load_res</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">res_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RobustART.metrics.imagenets_evaluator.ImageNetSEvaluator.load_res" title="Permalink to this definition">¶</a></dt>
+<dd><p>Load results from file.</p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="section" id="module-RobustART.metrics">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-RobustART.metrics" title="Permalink to this headline">¶</a></h2>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2021, wangyan.
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+    <script src="/static/js/data-loader.js"></script>
+    <script src="/static/js/api-patch.js"></script>
+</body>
+</html>

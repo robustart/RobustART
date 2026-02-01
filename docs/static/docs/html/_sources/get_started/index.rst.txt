@@ -1,0 +1,68 @@
+.. robustART documentation master file, created by
+   sphinx-quickstart on Sun Aug 15 18:54:42 2021.
+   You can adapt this file completely to your liking, but it should at least
+   contain the root `toctree` directive.
+
+Get Started
+=====================================
+* :ref:`Setting`
+* :ref:`Addnoise`
+* :ref:`Metrics`
+* :ref:`Pipeline`
+
+.. _Setting:
+
+Common Setting
+--------------
+
+.. _Addnoise:
+
+Add Noise
+---------
+You can use the AddNoise's add_noise function to add multiple noise for one image or a batch of images
+The supported noise list is: ['imagenet-s', 'imagenet-c', 'pgd_linf', 'pgd_l2', 'fgsm', 'autoattack_linf', 'mim_linf', 'pgd_l1']
+
+Example of adding ImageNet-C noise for image
+
+.. code-block:: python
+
+	from RobustART.noise import AddNoise
+	NoiseClass = AddNoise(noise_type='imagenet-c')
+	# set the config of one kind of noise
+	NoiseClass.set_config(corruption_name='gaussian_noise')
+	image_addnoise = NoiseClass.add_noise(image='test_input.jpeg')
+
+.. _Pipeline:
+
+Training Pipeline
+-----------------
+We provided cls_solver solver to train a model with a specific config
+
+Example of using base config to train a resnet50
+
+.. code-block:: bash
+
+	cd exprs/robust_baseline_exp/resnet/resnet50
+	#Change the python path to the root path
+	PYTHONPATH=$PYTHONPATH:../../../../
+	srun -n8 --gpu "python -u -m RobustART.training.cls_solver --config config.yaml"
+
+
+Evaluation Pipeline
+-------------------
+We evaluate model(s) of different dataset, we provides several solver to evaluate the model on one or some specific dataset(s)
+
+Example of evaluation on ImageNet-A and ImageNet-O dataset
+
+.. code-block:: bash
+
+	cd exprs/exp/imagenet-a_0-loop
+	#Change the python path to the root path
+	PYTHONPATH=$PYTHONPATH:../../../
+	srun -n8 --gpu "python -u -m RobustART.training.cls_solver --config config.yaml"
+
+.. _Metrics:
+
+Metrics
+-------
+

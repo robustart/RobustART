@@ -1,0 +1,610 @@
+<!doctype html>
+
+<title>RobustART</title>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Docmed</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- <link rel="manifest" href="site.webmanifest"> -->
+    <link rel="shortcut icon" type="image/x-icon" href="/static/img/logo_title.png">
+    <!-- Place favicon.ico in the root directory -->
+
+    <!-- CSS here -->
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="/static/css/magnific-popup.css">
+    <link rel="stylesheet" href="/static/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/css/themify-icons.css">
+    <link rel="stylesheet" href="/static/css/nice-select.css">
+    <link rel="stylesheet" href="/static/css/flaticon.css">
+    <link rel="stylesheet" href="/static/css/gijgo.css">
+    <link rel="stylesheet" href="/static/css/animate.css">
+    <link rel="stylesheet" href="/static/css/slicknav.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.25/css/dataTables.bootstrap5.css">
+	<link rel="stylesheet" href="https://unpkg.com/choices.js/public/assets/styles/choices.min.css">
+    <!-- <link rel="stylesheet" href="css/responsive.css"> -->
+</head>
+
+<body>
+    <!--[if lte IE 9]>
+	<p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+        <![endif]-->
+
+    <!-- header-start -->
+    <header>
+        <div class="header-area ">
+            <!-- <div class="header-top_area">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-6 col-md-6 ">
+                            <div class="social_media_links">
+                                <a href="#">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                                <a href="#">
+                                    <i class="fa fa-github"></i>
+                                </a>
+                                <a href="#">
+                                    <i class="fa fa-google-plus"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-md-6">
+                            <div class="short_contact_list">
+                                <ul>
+                                    <li><a href="#"> <i class="fa fa-envelope"></i> info@docmed.com</a></li>
+                                    <li><a href="#"> <i class="fa fa-phone"></i> 160160</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+            <div id="sticky-header" class="main-header-area">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-xl-3 col-lg-2">
+                            <div class="logo">
+                                <a href="/">
+                                    <img src="/static/img/logo.png" width="163px"  alt="">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-xl-7 col-lg-7">
+                            <div class="main-menu  d-none d-lg-block">
+                                <nav>
+                                    <ul id="navigation">
+                                        <li><a class="active" href="/">Home</a></li>
+                                        <li><a>LeaderBoards <i class="ti-angle-down"></i></a>
+                                            <ul class="submenu">
+                                                <li><a href="/results">Adversarial noises</a></li>
+												<li><a href="/results1">Natural noises</a></li>
+												<li><a href="/results2">System noises</a></li>
+                                            </ul>
+                                        </li>
+										<li><a href="/api">API Docs</a></li>
+										<li><a href="/source">Model Zoo</a></li>
+                                        <li><a href="/contact">Contact</a></li>
+										<li><a href="https://github.com/DIG-Beihang/RobustART">Toolkit</a></li>
+										<li><a href="https://arxiv.org/pdf/2109.05211.pdf">Paper</a></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="mobile_menu d-block d-lg-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- header-end -->
+	
+    <!-- slider_area_start -->
+    <div class="slider_area">
+        <!-- <div class="slider_active owl-carousel"> -->
+            <div class="row">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-16">
+                            <div class="slider_text ">
+                                <h3 style="text-align:center; font-size: 40px;"> <strong style="font-family: math;">Robust</strong><strong style="font-family: thisFontBit;">ART</strong></h3></br>
+                                <p><b style="font-weight:bold ; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ;font-size: 24px; color: #3566A2;">RobustART</b> is the first comprehensive <b style="font-weight:bold ; font-size: 20px; color: #3566A2;">Robust</b>ness investigation benchmark on large-scale dataset ImageNet regarding <b style="font-weight:bold ; font-size: 20px; color: #3566A2;">AR</b>chitectural design (<strong style="font-size: large;font-weight: bold;">49</strong> human-designed off-the-shelf architectures and <strong style="font-size: large;font-weight: bold;">1200+</strong> neural architecture searched networks) and <b style="font-weight:bold ; font-size: 20px; color: #3566A2;">T</b>raining techniques (<strong style="font-size: large;font-weight: bold;">10+</strong> general ones <em>e.g.</em>, extra training data, etc) towards diverse noises (adversarial, natural, and system noises).
+                                    Our benchmark (including open-source toolkit, pre-trained model zoo, datasets, and analyses): <strong style="font-weight: bold;">(1)</strong> presents an open-source platform for conducting comprehensive evaluation on diverse robustness types; <strong style="font-weight: bold;">(2)</strong> provides a variety of pre-trained models with different training techniques to facilitate robustness evaluation; <strong style="font-weight: bold;">(3)</strong> proposes a new view to better understand the mechanism towards designing robust DNN architectures, backed up by the analysis. We will continuously contribute to building this ecosystem for the community.</p>
+                            </div>
+                        </div>
+                        <div class="row text-center">
+                            <img src="/static/img/website_main.png" style="width: 1100px">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <!-- </div> -->
+    </div>
+    <!-- slider_area_end -->
+<div class="expert_doctors_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12">
+                    <ul class="demo2">
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> We update results of Swin Transformer and ViTAE, and upload their pre-trained models.<a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2022.1.30</a></li>
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> Experimental results have been updated and we have revised the paper with providing a new Discussion section.<a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2021.10.01</a></li>
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> We upload 6 pre-trained models.<a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2021.09.30</a></li>
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> We update new training techniques (Half Adversarial Training).<a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2021.09.28</a></li>
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> We update some new evaluation metrics (RmCE).<a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2021.09.27</a></li>
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> We add C&W attack and update the evaluation results.<a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2021.09.19</a></li>
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> Welcome to follow our work! <a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2021.09.18</a></li>
+                        <li class="news-item"><span class="glyphicon glyphicon-star"  style="color: rgb(0, 0, 0); text-shadow: rgb(255, 0, 0) 2px 2px 2px;"><a>News</a>⭐</span> We open-source the RobustART! <a style="text-shadow: 1px 1px 1px;">&nbsp;&nbsp;2021.09.01</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- service_area_start -->
+    <div class="service_area">
+        <div class="container p-0">
+            <div class="row no-gutters">
+                <div class="col-xl-4 col-md-4">
+                    <div class="single_service">
+                        <div class="icon">
+                            <i class="flaticon-electrocardiogram"></i>
+                        </div>
+                        <h3>Comprehensive ArT</h3>
+                        <p>Thousands of architectures (49 human-designed off-the-shelf architectures and 1200 neural architecture searched networks) and training techniques (10+ general ones)</p>
+                        <!-- <a href="#" class="boxed-btn3-white">Structures and parameters</a> -->
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-4">
+                    <div class="single_service">
+                        <div class="icon">
+                            <i class="flaticon-straight-quotes"></i>
+                        </div>
+                        <h3>Large-scale Dataset</h3>
+                        <p>Extensive experiments are conducted on the large-scale dataset ImageNet.</p><br><br></br>
+                        <!-- <a href="#" class="boxed-btn3-white">Same settings, Same environments</a> -->
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-4">
+                    <div class="single_service">
+                        <div class="icon">
+                            <i class="flaticon-right"></i>
+                        </div>
+                        <h3>Diverse Noise</h3>
+                        <p>Evaluate robustness on multiple noises including adversarial, natural, and system noises.</p>
+                        <!-- <a href="#" class="boxed-btn3-white">ImageNet and CIFAR</a> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- service_area_end -->
+
+    <!-- welcome_docmed_area_start -->
+    <div class="welcome_docmed_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-8 col-lg-8">
+                    <div class="welcome_thumb">
+                        <div class="thumb_3">
+                            <img src="/static/img/framework.png" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                    <div class="welcome_docmed_info">
+                        <h2>Framework</h2>
+                        <h3>Highlighted <br>
+                                Features</h3>
+                        <!-- <p>Based on our contributions, we highlight our interesting discoveries.</p> -->
+                        <ul>
+                            <li> <i class="flaticon-right"></i> Open-source toolkit. </li>
+                            <li> <i class="flaticon-right"></i> Pre-trained model zoo.</li>
+                            <li> <i class="flaticon-right"></i> Multiple datasets. </li>
+                            <li> <i class="flaticon-right"></i> Comprehensive analyses. </li>
+                        </ul>
+                        <a href="#" class="boxed-btn3-white-2">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- welcome_docmed_area_end -->
+
+    <div class="our_department_area">
+        <div class="container">
+            <div class="row">
+                    <div class="col-xs-6 col-lg-6">
+                        <div class="section_title mb-55">
+                            <h3 class="text-center">Contribution</h3>
+                            <div style="line-height: 200%;">
+                            Welcome to make contribution to RobustART! <br>
+                            Contributions including but not limited to: <br></br>
+                            </div>
+                            <ul style="list-style-type: circle; line-height: 200%;">
+                                <li><i class="flaticon-right"></i> Upload any model’s evaluation results of any robust dataset which are not included in current benchmark;</li>
+                                <li><i class="flaticon-right"></i> Add model(s) for our RobustART.models API;</li>
+                                <li><i class="flaticon-right"></i> Add metrics of other robust dataset for RobustART.metrics API; </li>
+                                <li><i class="flaticon-right"></i> Add new noise type for RobustART.noise.AddNoise API</li>
+                            </ul>
+                            <br><br>
+                            To upload your contributions, click <a href="/contact" style="color: #3566A2;"><strong>here</strong></a> to contact us !
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-lg-6">
+                        <div class="section_title text-center mb-55">
+                            <h3>Citation</h3>
+                            To reference this work (APIs, leaderboards, model zoo, conclusions, and paper), just copy the following citation: 
+                        </div>
+                        <div class="experts_name text-center">
+                            <h4>Bibtex</h4>
+                            <div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.0em .0em .0em .0em;padding:.2em .6em;text-align: left; font-family:'Times New Roman', Times, serif;">
+                                <pre style="margin: 0; line-height: 125%; font-family:'Times New Roman', Times, serif;"></pre><span style="color: #555555; font-weight: bold">@article</span>{tang2021robustart,<br>title={RobustART: Benchmarking Robustness on Architecture Design and Training Techniques},<br>
+                                author={Shiyu Tang and Ruihao Gong and Yan Wang and Aishan Liu and Jiakai Wang and Xinyun Chen and Fengwei Yu and Xianglong Liu and Dawn Song and Alan Yuille and Philip H.S. Torr and Dacheng Tao},<br>
+                                journal={https://arxiv.org/pdf/2109.05211.pdf},<br>
+                                year={2021}}
+                                </pre>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <!-- offers_area_end -->
+
+    <!-- authors_area_start -->
+    <div class="expert_doctors_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="doctors_title mb-55">
+                        <h3>Authors</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <!-- <div class="col-xl-12"> -->
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="/static/img/about/shiyutang.jpg" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="javascript:;">
+                                <h4>Shiyu Tang</h4>
+                            </a>
+                            <p class="text-muted">Beihang University</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="/static/img/about/ruihaogong.jpg" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="https://xhplus.github.io/">
+                                <h4>Ruihao Gong</h4>
+                            </a>
+                            <p class="text-muted">Beihang University, SenseTime</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="/static/img/about/yanwang.jpg" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="javascript:;">
+                                <h4>Yan Wang</h4>
+                            </a>
+                            <p class="text-muted">SenseTime</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="/static/img/about/aishan.png" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="http://sites.nlsde.buaa.edu.cn/~liuaishan/">
+                                <h4>Aishan Liu</h4>
+                            </a>
+                            <p class="text-muted">Beihang University</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="/static/img/about/jiakaiwang.JPG" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="http://www.buaa0110.github.io">
+                                <h4>Jiakai Wang</h4>
+                            </a>
+                            <p class="text-muted">Beihang University</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="/static/img/about/XinyunChen.jpg" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="https://jungyhuk.github.io">
+                                <h4>Xinyun Chen</h4>
+                            </a>
+                            <p class="text-muted">UC Berkeley</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="/static/img/about/FengweiYu.jpg" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="https://forwil.xyz">
+                                <h4>Fengwei Yu</h4>
+                            </a>
+                            <p class="text-muted">SenseTime</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="/static/img/about/xianglong.png" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="http://sites.nlsde.buaa.edu.cn/~xlliu/ ">
+                                <h4>Xianglong Liu</h4>
+                            </a>
+                            <p class="text-muted">Beihang University</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="/static/img/about/dawnsong.jpg" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="https://www2.eecs.berkeley.edu/Faculty/Homepages/song.html">
+                                <h4>Dawn Song</h4>
+                            </a>
+                            <p class="text-muted">UC Berkeley</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="/static/img/about/alanyuille.png" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="http://www.cs.jhu.edu/~ayuille/index.html">
+                                <h4>Alan Yuille</h4>
+                            </a>
+                            <p class="text-muted">Johns Hopkins University</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="/static/img/about/philiptorr.jpg" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="https://www.robots.ox.ac.uk/~phst/">
+                                <h4>Philip H.S Torr</h4>
+                            </a>
+                            <p class="text-muted">Oxford University</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-lg-2">
+                        <img src="/static/img/about/dacheng.png" class="round_icon">
+                        <div class="authors text-center">
+                            <a href="https://www.sydney.edu.au/engineering/about/our-people/academic-staff/dacheng-tao.html">
+                                <h4>Dacheng Tao</h4>
+                            </a>
+                            <p class="text-muted">JD Explore Academy</p>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <!-- officer -->
+   <div class="expert_doctors_area">
+       <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="doctors_title mb-55">
+                    <h3>Institutions</h3>
+                </div>
+            </div>
+        </div>
+           <div class="row">
+               <div class="col-xs-4 col-lg-4" align="center">
+                   <img src="/static/img/logo_beihang.jpeg" width="260px" alt="">
+               </div>
+               <div class="col-xs-4 col-lg-4" align="center">
+                   <img src="/static/img/logo_sensetime.jpeg" width="260px" alt="">
+               </div>
+               <div class="col-xs-4 col-lg-4" align="center">
+                   <img src="/static/img/jd-explore-academy.png" width="260px" alt="">
+               </div>
+           </div>
+           <br>
+           <div class="row">
+               <div class="col-xs-3 col-lg-3">
+                   <img src="/static/img/berkeley.jpeg" width="260px" alt="">
+               </div>
+               <div class="col-xs-3 col-lg-3">
+                   <img src="/static/img/oxford.png" width="260px" alt="">
+               </div>
+               <div class="col-xs-3 col-lg-3" style="margin-top: 1%;">
+                   <img src="/static/img/johns.jpeg" width="260px" alt="">
+               </div>
+               <div class="col-xs-3 col-lg-3" style="margin-top: 2%;">
+                <img src="/static/img/logo_dianzi.png" width="260px" alt="">
+           </div>
+           </div>
+       </div>
+   </div>
+<!--javescript-->
+<script src="/static/js/vendor/jquery-1.12.4.min.js"></script>
+<script src="/static/js/jquery.bootstrap.newsbox.min.js"></script>
+<script type="text/javascript">
+
+			// NOTE: this about save apache path button clicks
+			$('#test').click(function(){
+				console.log("start change");
+				$.ajax({
+	            url: '/api/getinfo/',
+	            data: JSON.stringify({'querry':"NAME"}),
+	            type: 'POST',
+	            contentType: 'application/json;charset=utf-8',
+	            success: function (data) {
+	                //显示结果
+	                console.log(data['NAME']);
+	                alert("hello!");
+	            },
+	            error:function(data){
+	              alert(data.responseJSON['error'])
+	            }
+	            });
+			})
+
+            //control news scroll
+            $(".demo2").bootstrapNews({
+            newsPerPage: 5,
+            autoplay: true,
+			pauseOnHover: true,
+			navigation: false,
+            direction: 'down',
+            newsTickerInterval: 3000,
+            onToDo: function () {
+                //console.log(this);
+            }
+            });
+		</script>
+
+<!-- footer start -->
+	<footer class="footer">
+		<div class="footer_top">
+			<div class="container">
+				<div class="row">
+					<div class="col-xl-3 col-md-6 col-lg-3">
+						<div class="footer_widget" style="margin-top:10%;">
+							<div class="footer_logo" style="align-items: center;margin-bottom: 0px;">
+								<!-- <a href="#"> -->
+									<img src="/static/img/logo_footer1-3.png" width="90%" alt="">
+								<!-- </a> -->
+							</div>
+							<p style="padding-left: 15%;font-size:large;">
+									RobustART. <iframe src="https://ghbtns.com/github-btn.html?user=DIG-Beihang&repo=RobustART&type=star&count=true&size=small" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
+							</p>
+						</div>
+					</div>
+					<div class="col-xl-2 col-md-6 col-lg-2">
+						<div class="footer_widget">
+							<h3 class="footer_title">
+									Ducuments
+							</h3>
+							<ul>
+								<li><a href="https://arxiv.org/pdf/2109.05211.pdf">Paper</a></li>
+								<li><a href="http://39.103.180.134:9998/">Method API</a></li>
+								<li><a href="https://github.com/DIG-Beihang/RobustART">Released codes</a></li>
+							</ul>
+
+						</div>
+					</div>
+					<div class="col-xl-2 col-md-6 col-lg-2">
+						<div class="footer_widget">
+							<h3 class="footer_title">
+									Related Links
+							</h3>
+							<ul>
+								<li><a href="http://www.buaa.edu.cn/">Beihang University</a></li>
+								<li><a href="https://www.sensetime.com/cn">SenseTime</a></li>
+								<li><a href="https://corporate.jd.com/home">JD.com</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-xl-2 col-md-6 col-lg-2">
+						<div class="footer_widget">
+							<h3 class="footer_title">
+									Address
+							</h3>
+							<ul>
+								<li><a href="#">Beijing, China</a></li>
+								<li><a href="#">Xueyuan Road, No.37 </a></li>
+								<li><a href="#">robustart.contact@gmail.com</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-xl-3 col-md-6 col-lg-2">
+						<table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
+							<tbody><tr>
+							<td width="100%" align="middle">
+							<p align="center" style="width: 80% ">
+								<script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=bUCDQLlUsq_Pa4uJplp4VWV8KXjHWKpKS75SMOHnTr0"></script>
+							</p></td>
+							</tr>
+							</tbody>
+							</table>
+				</div>
+			</div>
+				<!-- <div class="row">
+					<table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
+						<tbody><tr>
+						<td width="100%" align="middle">
+						<p align="center" style="width: 100% ">
+						<script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=qq8MT_oSoUYk02rXMCrx61IGe3LXvDIHSIgP2ou8k48"></script>
+						</p></td>
+						</tr>
+						</tbody>
+						</table>
+
+				</div> -->
+			</div>
+		</div>
+		<div class="copy-right_text">
+			<div class="container">
+				<div class="footer_border"></div>
+				<div class="row">
+					<div class="col-xl-12">
+						<p class="copy_right text-center">
+							<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+	Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | RobustART</a>
+	<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<!-- footer end  -->
+	<!-- link that opens popup -->
+
+	<!-- form itself end-->
+<!-- form itself end -->
+
+	<!-- JS here -->
+	<script src="https://upcdn.b0.upaiyun.com/libs/jquery/jquery-2.0.2.min.js"></script>
+	<script src="/static/js/vendor/modernizr-3.5.0.min.js"></script>
+<!--    <script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>-->
+	<script src="/static/js/popper.min.js"></script>
+	<script src="/static/js/bootstrap.min.js"></script>
+	<script src="/static/js/owl.carousel.min.js"></script>
+	<script src="/static/js/isotope.pkgd.min.js"></script>
+	<script src="/static/js/ajax-form.js"></script>
+	<script src="/static/js/waypoints.min.js"></script>
+	<script src="/static/js/jquery.counterup.min.js"></script>
+	<script src="/static/js/imagesloaded.pkgd.min.js"></script>
+	<script src="/static/js/scrollIt.js"></script>
+	<script src="/static/js/jquery.scrollUp.min.js"></script>
+	<script src="/static/js/wow.min.js"></script>
+	<script src="/static/js/jquery.slicknav.min.js"></script>
+	<script src="/static/js/jquery.magnific-popup.min.js"></script>
+	<script src="/static/js/plugins.js"></script>
+	<script src="/static/js/gijgo.min.js"></script>
+
+	<!--contact js-->
+	<script src="/static/js/contact.js"></script>
+	<script src="/static/js/jquery.ajaxchimp.min.js"></script>
+	<script src="/static/js/jquery.form.js"></script>
+	<script src="/static/js/jquery.validate.min.js"></script>
+	<script src="/static/js/mail-script.js"></script>
+
+	<script src="/static/js/main.js"></script>
+    <script>
+        $('#datepicker').datepicker({
+            iconsLibrary: 'fontawesome',
+            icons: {
+             rightIcon: '<span class="fa fa-caret-down"></span>'
+         }
+        });
+        $('#datepicker2').datepicker({
+            iconsLibrary: 'fontawesome',
+            icons: {
+             rightIcon: '<span class="fa fa-caret-down"></span>'
+         }
+
+        });
+    </script>
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.js"></script>
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.25/js/dataTables.bootstrap5.js"></script>
+    
+    <script src="https://unpkg.com/choices.js/public/assets/scripts/choices.min.js"></script>
+    
+    <script src="/static/js/data-loader.js"></script>
+    <script src="/static/js/api-patch.js"></script>
+</body>
+</html>
