@@ -655,6 +655,7 @@ h3 {
   position: relative;
   z-index: 9;
   padding-bottom: 15px;
+  padding-top: 15px;
 }
 
 /* line 10, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_section_title.scss */
@@ -2267,7 +2268,7 @@ h3 {
 /* line 6, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_footer.scss */
 .footer .footer_top {
   padding-top: 50px;
-  padding-bottom: 60px;
+  /* padding-bottom: 60px; By JK */
   background: #1F1F1F;
 }
 
