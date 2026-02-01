@@ -107,7 +107,8 @@ class Item(db.Model):
             }
 
 
-db.create_all()
+with app.app_context():
+    db.create_all()
 
 DEFAULT_KEYS = ['Architecture', 'Weight', 'Params', 'Conv_Params', 'Flops', 'Clean_Acc']
 COMMOM_KEYS = ['FGSM_8', 'ImageNet_A_acu', 'ImageNet_O_aupr', 'ImageNet_P_nmfp', 'ImageNet_C_mce', 'ImageNet_S_nstd']
