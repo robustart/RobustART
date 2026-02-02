@@ -5,7 +5,7 @@
 from pathlib import Path
 
 # 与 generate_static.py 中的 BASE_URL 保持一致
-BASE_URL = '/Robust-ART'
+BASE_URL = '/RobustART'
 
 def add_static_scripts(html_file: Path):
     """在 HTML 文件中添加静态数据加载脚本"""

@@ -11,10 +11,10 @@ let cachedData = null;
  */
 function getBaseUrl() {
     const pathname = window.location.pathname;
-    // 如果路径是 /Robust-ART/xxx.html，base URL 是 /Robust-ART
+    // 如果路径是 /RobustART/xxx.html，base URL 是 /RobustART
     // 如果路径是 /xxx.html，base URL 是 ''
-    if (pathname.startsWith('/Robust-ART')) {
-        return '/Robust-ART';
+    if (pathname.startsWith('/RobustART')) {
+        return '/RobustART';
     }
     return '';
 }

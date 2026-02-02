@@ -11,7 +11,7 @@ import json
 TEMPLATES_DIR = Path('templates')
 STATIC_DIR = Path('static')
 DOCS_DIR = Path('docs')
-BASE_URL = '/Robust-ART'  # GitHub Pages 的 base URL，如果仓库名是 repo，则设为 '/repo'
+BASE_URL = '/RobustART'  # GitHub Pages 的 base URL，如果仓库名是 repo，则设为 '/repo'
 
 def fix_paths(content: str, is_html: bool = True) -> str:
     """修复路径，将相对路径改为适合 GitHub Pages 的路径"""
