@@ -133,6 +133,31 @@ def generate_static_site():
             shutil.rmtree(static_output)
         shutil.copytree(STATIC_DIR, static_output)
         print(f"复制静态文件到: {static_output}")
+        
+        # 修复 CSS 文件中的路径
+        css_files = list(static_output.rglob('*.css'))
+        for css_file in css_files:
+            try:
+                with open(css_file, 'r', encoding='utf-8') as f:
+                    css_content = f.read()
+                
+                # 处理 CSS 中的相对路径 url(../img/...) -> url(/static/img/...)
+                css_content = css_content.replace('url(../img/', 'url(/static/img/')
+                css_content = css_content.replace("url('../img/", "url('/static/img/")
+                css_content = css_content.replace('url("../img/', 'url("/static/img/')
+                css_content = css_content.replace('url(../fonts/', 'url(/static/fonts/')
+                css_content = css_content.replace("url('../fonts/", "url('/static/fonts/")
+                css_content = css_content.replace('url("../fonts/', 'url("/static/fonts/')
+                
+                # 如果有 base URL，添加 base URL
+                if BASE_URL and BASE_URL != '':
+                    css_content = css_content.replace('url(/static/', f'url({BASE_URL}/static/')
+                
+                with open(css_file, 'w', encoding='utf-8') as f:
+                    f.write(css_content)
+                print(f"已修复 CSS 路径: {css_file}")
+            except Exception as e:
+                print(f"修复 CSS 文件 {css_file} 时出错: {e}")
     
     # 创建 index.html 的根目录版本（重定向到 docs）
     # GitHub Pages 如果使用 docs 文件夹，不需要这个

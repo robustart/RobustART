@@ -14,23 +14,23 @@
 }
 @font-face {
   font-family: thisFontbb3389;
-  src: url('../fonts/bb3398.ttf');
+  src: url('/static/fonts/bb3398.ttf');
 }
 @font-face {
   font-family: thisFontFrn11;
-  src: url('../fonts/Frn111n.ttf');
+  src: url('/static/fonts/Frn111n.ttf');
 }
 @font-face {
   font-family: thisFontbb3318;
-  src: url('../fonts/bb3318.ttf');
+  src: url('/static/fonts/bb3318.ttf');
 }
 @font-face {
   font-family: thisFontHomestead;
-  src: url('../fonts/Homestead.ttf');
+  src: url('/static/fonts/Homestead.ttf');
 }
 @font-face {
   font-family: thisFontBit;
-  src: url('../fonts/Bit\ Script.ttf');
+  src: url('/static/fonts/Bit\ Script.ttf');
 }
 
 .round_icon{
@@ -225,17 +225,17 @@ h3 {
 
 /* line 132, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/theme-default.scss */
 .bg-img-1 {
-  background-image: url(../img/slider/slider-img-1.jpg);
+  background-image: url(/Robust-ART/static/img/slider/slider-img-1.jpg);
 }
 
 /* line 135, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/theme-default.scss */
 .bg-img-2 {
-  background-image: url(../img/background-img/bg-img-2.jpg);
+  background-image: url(/Robust-ART/static/img/background-img/bg-img-2.jpg);
 }
 
 /* line 138, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/theme-default.scss */
 .cta-bg-1 {
-  background-image: url(../img/background-img/bg-img-3.jpg);
+  background-image: url(/Robust-ART/static/img/background-img/bg-img-3.jpg);
 }
 
 /* line 143, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/theme-default.scss */
@@ -1778,7 +1778,7 @@ h3 {
 
 /* line 84, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_offers.scss */
 .video_bg {
-  background-image: url(../img/video/video.png);
+  background-image: url(/Robust-ART/static/img/video/video.png);
 }
 
 /* line 87, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_offers.scss */
@@ -2496,17 +2496,17 @@ h3 {
 
 /* line 1, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_bradcam.scss */
 .breadcam_bg {
-  background-image: url(../img/banner/bradcam.png);
+  background-image: url(/Robust-ART/static/img/banner/bradcam.png);
 }
 
 /* line 4, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_bradcam.scss */
 .breadcam_bg_1 {
-  background-image: url(../img/banner/bradcam2.png);
+  background-image: url(/Robust-ART/static/img/banner/bradcam2.png);
 }
 
 /* line 7, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_bradcam.scss */
 .breadcam_bg_2 {
-  background-image: url(../img/banner/bradcam3.png);
+  background-image: url(/Robust-ART/static/img/banner/bradcam3.png);
 }
 
 /* line 10, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_bradcam.scss */
@@ -2868,12 +2868,12 @@ h3 {
 
 /* line 58, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_tesmonial.scss */
 .testmonial_bg_1 {
-  background-image: url(../img/testmonial/1.png);
+  background-image: url(/Robust-ART/static/img/testmonial/1.png);
 }
 
 /* line 61, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_tesmonial.scss */
 .testmonial_bg_2 {
-  background-image: url(../img/testmonial/2.png);
+  background-image: url(/Robust-ART/static/img/testmonial/2.png);
 }
 
 /* line 1, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_service.scss */
@@ -3142,12 +3142,12 @@ h3 {
 
 /* line 36, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_emergency_contact.scss */
 .emergency_bg_1 {
-  background-image: url(../img/banner/emergency-1.png);
+  background-image: url(/Robust-ART/static/img/banner/emergency-1.png);
 }
 
 /* line 39, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_emergency_contact.scss */
 .emergency_bg_2 {
-  background-image: url(../img/banner/emergency-2.png);
+  background-image: url(/Robust-ART/static/img/banner/emergency-2.png);
 }
 
 /*=================== contact banner start ====================*/
@@ -4251,7 +4251,7 @@ h6 {
 
 /* line 798, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_elements.scss */
 .primary-checkbox input:checked + label {
-  background: url(../img/elements/primary-check.png) no-repeat center center/cover;
+  background: url(/Robust-ART/static/img/elements/primary-check.png) no-repeat center center/cover;
   border: none;
 }
 
@@ -4293,7 +4293,7 @@ h6 {
 
 /* line 835, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_elements.scss */
 .confirm-checkbox input:checked + label {
-  background: url(../img/elements/success-check.png) no-repeat center center/cover;
+  background: url(/Robust-ART/static/img/elements/success-check.png) no-repeat center center/cover;
   border: none;
 }
 
@@ -4341,7 +4341,7 @@ h6 {
 
 /* line 876, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_elements.scss */
 .disabled-checkbox input:checked + label {
-  background: url(../img/elements/disabled-check.png) no-repeat center center/cover;
+  background: url(/Robust-ART/static/img/elements/disabled-check.png) no-repeat center center/cover;
   border: none;
 }
 
@@ -4383,7 +4383,7 @@ h6 {
 
 /* line 913, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_elements.scss */
 .primary-radio input:checked + label {
-  background: url(../img/elements/primary-radio.png) no-repeat center center/cover;
+  background: url(/Robust-ART/static/img/elements/primary-radio.png) no-repeat center center/cover;
   border: none;
 }
 
@@ -4425,7 +4425,7 @@ h6 {
 
 /* line 950, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_elements.scss */
 .confirm-radio input:checked + label {
-  background: url(../img/elements/success-radio.png) no-repeat center center/cover;
+  background: url(/Robust-ART/static/img/elements/success-radio.png) no-repeat center center/cover;
   border: none;
 }
 
@@ -4473,7 +4473,7 @@ h6 {
 
 /* line 991, C:/Users/SPN Graphics/Desktop/CL September/210 Medical/HTML/scss/_elements.scss */
 .disabled-radio input:checked + label {
-  background: url(../img/elements/disabled-radio.png) no-repeat center center/cover;
+  background: url(/Robust-ART/static/img/elements/disabled-radio.png) no-repeat center center/cover;
   border: none;
 }
 
